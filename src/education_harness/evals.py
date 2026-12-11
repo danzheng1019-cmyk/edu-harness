@@ -125,3 +125,21 @@ def run_benchmark_eval(harness_root: str | Path) -> Dict[str, Any]:
         "all_passed": passed_count == len(results),
         "results": results,
     }
+
+
+def render_eval_markdown_report(eval_result: Dict[str, Any]) -> str:
+    """Render structured Markdown evaluation summary table (inspired by OmniEdu `report` CLI)."""
+    lines = [
+        "# 问学 · EduHarness 离线质量门槛评测报告",
+        "",
+        f"- **总计用例**：{eval_result['total_cases']}",
+        f"- **通过用例**：{eval_result['passed_cases']}（通过率 {eval_result['pass_rate'] * 100:.1f}%）",
+        f"- **发布门禁状态**：{'PASS' if eval_result['all_passed'] else 'FAIL'}",
+        "",
+        "| 用例 ID | 质量门槛 | 结果 | 证据详情 |",
+        "|---|---|---|---|",
+    ]
+    for r in eval_result["results"]:
+        status = "PASS" if r["passed"] else "FAIL"
+        lines.append(f"| `{r['id']}` | `{r['quality_gate']}` | **{status}** | {r['detail']} |")
+    return "\n".join(lines) + "\n"

@@ -16,6 +16,7 @@
 | **04** | [04_USER_AND_OPERATOR_MANUAL.md](04_USER_AND_OPERATOR_MANUAL.md) | **全角色使用说明**：5 分钟跑通、管理员私有库导入与人工签审 SOP、学员三端（Codex / WorkBuddy / 豆包）实战与降级手册 | 培训管理员、教研员、参训学员 |
 | **05** | [05_EVALUATION_AND_GOVERNANCE.md](05_EVALUATION_AND_GOVERNANCE.md) | **评测实验、防作弊红队与开源治理**：四层验证金字塔、对照实验设计、SBOM 许可红线与发布前隐私审计 | QA、评测研究者、社区维护者 |
 | **06** | [06_DEMO_AND_CLASSROOM_GUIDE.md](06_DEMO_AND_CLASSROOM_GUIDE.md) | **功能实拍演示与课堂 / Codex 使用指南**：6 张真实 Web/课堂双屏截图演示、Codex 备课 SOP 与课堂双屏授课流程 | 教师、参训学员、现场助教 |
+| **07** | [07_ECOSYSTEM_AND_INTEGRATION.md](07_ECOSYSTEM_AND_INTEGRATION.md) | **生态对接与不重复造轮子指南**：对接 `haolpku/Omni-Edu`（Apache-2.0）、`GeminiLight/gen-mentor`（CC0-1.0）等同类开源项目 | 架构师、算法与教育研究者 |
 
 ---
 

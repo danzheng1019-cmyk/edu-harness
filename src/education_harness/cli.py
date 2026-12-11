@@ -10,7 +10,7 @@ from pathlib import Path
 from .audit import audit_public_export
 from .db import HarnessDB
 from .engine import EducationHarnessEngine
-from .evals import run_benchmark_eval
+from .evals import render_eval_markdown_report, run_benchmark_eval
 from .ingest import ingest_json_curriculum
 from .api import TraineeAPI
 from .mcp_server import serve
@@ -57,6 +57,9 @@ def main(argv: list[str] | None = None) -> int:
     p_eval = sub.add_parser("eval", help="Run reproducible offline evaluation suite")
     p_eval.add_argument("--root", default=str(_default_harness_root()))
 
+    p_report = sub.add_parser("eval-report", help="Render Markdown benchmark evaluation table (OmniEdu-style)")
+    p_report.add_argument("--root", default=str(_default_harness_root()))
+
     p_audit = sub.add_parser("audit-public", help="Audit public OSS export directory for secrets/private IP")
     p_audit.add_argument("--target", default=str(_default_harness_root()))
 
@@ -69,6 +72,11 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "eval":
         res = run_benchmark_eval(args.root)
         print(json.dumps(res, ensure_ascii=False, indent=2))
+        return 0 if res["all_passed"] else 1
+
+    if args.command == "eval-report":
+        res = run_benchmark_eval(args.root)
+        print(render_eval_markdown_report(res))
         return 0 if res["all_passed"] else 1
 
     if args.command == "audit-public":

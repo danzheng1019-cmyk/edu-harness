@@ -1,0 +1,75 @@
+# 07 · 开源生态对接与“不重复造轮子”分层拼接指南（OmniEdu & 同类项目融合）
+
+> **工程原则：补强化而非替换，只做控制论控制面与教学闭环，绝不重复造底层模型、文档解析器或学术评测基准的轮子。**
+
+---
+
+## 一、为什么 **问学 · EduHarness** 与 `haolpku/Omni-Edu` 等项目是天然互补而非竞争？
+
+```mermaid
+flowchart TB
+    L1["交互与多端层: Codex / WorkBuddy / 豆包工作 / Web 极简双屏"]
+    L2["问学 · EduHarness 控制面 (本仓库): Actor 绑定 MCP / 3 轮证据状态机 / 考核防作弊锁 / PPT 五大红线 / 6 件套资料审校 / 人工签审门禁 / 6 大领域包"]
+    L3["可插拔教育基座模型层 (不自训模型): haolpku/Omni-Edu (4B/9B/27B Apache-2.0) / 任意 OpenAI 兼容端点 / Ollama / 本地 vLLM"]
+    L4["先修技能图谱与自适应路由: 借鉴 GeminiLight/gen-mentor (CC0-1.0) & oppia/oppia (Apache-2.0)"]
+    L5["外部文档解析与评测基准 (不重造基准): Docling (MIT) / sqlite-vec / OmniEdu 12 项教育基准 (K12-Bench, MathTutorBench, LongTutor) / Inspect AI (MIT) / Promptfoo (MIT)"]
+
+    L1 --> L2
+    L2 --> L3
+    L2 --> L4
+    L2 --> L5
+```
+
+---
+
+## 二、已核验同类开源教育项目对比与融合裁决（2026-12-11 实时核验）
+
+| 仓库 | 研发背景 | 核验 SPDX 许可 | 核心强项（绝不重造） | 与问学 · EduHarness 的互补裁决 |
+|---|---|---|---|---|
+| **[`haolpku/Omni-Edu`](https://github.com/haolpku/Omni-Edu)** | 北京大学 + 国科大 + 中关村学院 | **`Apache-2.0`**（代码与 SDK；权重依各自模型许可） | K12 专精开源多模态基座（4B/9B/27B，文本+手写/几何图片）、“从解题到辅导”四大支柱、19 类教学任务指令（`solve_reasoned` / `diagnose_and_correct` / `knowledge_point` / `multiturn_socratic` / `multihint`）、12 项教育基准（`K12-Bench` / `MathTutorBench` / `EDUMATH` / `LongTutor`）与 `omniedu judge/report` CLI | **直接对接复用（Adopt Plug-in）**：作为 `providers.py` 首选开源教育模型后端与外部基准桥接层；本仓库已对齐其四大支柱任务分类并新增 `eval-report` Markdown 报告 |
+| **[`GeminiLight/gen-mentor`](https://github.com/GeminiLight/gen-mentor)** | WWW 2025 Oral | **`CC0-1.0`** | 目标导向多智能体框架（Goal Refiner / Skill Mapper / Adaptive Learner Profiler / Learning Path Scheduler），打破刚性 MOOC 与散乱聊天 | **借鉴并落地模式（Adopt Pattern）**：在 `router.py` 实现先修技能图谱 DAG 调度、已掌握跳过与先修解锁前置校验 |
+| **[`Open-TutorAi/open-tutor-ai-CE`](https://github.com/Open-TutorAi/open-tutor-ai-CE)** | 开源社区版 | **`BSD-3-Clause`** | 模块化本地 Ollama/OpenAI 兼容多模型接入与本地教材 RAG | **参考借鉴（Reference）**：保持本仓库 `providers.py` 对本地 Ollama / vLLM 的零依赖兼容 |
+| **[`THU-MAIC/OpenMAIC`](https://github.com/THU-MAIC/OpenMAIC)** | 清华大学 | **`MIT`** | 多智能体交互课堂（AI 师 + AI 同学）、白板与分域评测 | **参考借鉴（Reference）**：多角色课堂磨课模拟与分域评测结构 |
+| **[`HKUDS/DeepTutor`](https://github.com/HKUDS/DeepTutor)** | 香港大学 | **`Apache-2.0`** | 双循环解题/出题与多层学习记忆、`TutorBench` | **参考借鉴（Reference）**：多层长期学习记忆与错因诊断 |
+| **[`bigdata-ustc/Agent4Edu`](https://github.com/bigdata-ustc/Agent4Edu)** | 中国科大（AAAI 2025） | **未声明明确开源许可（默认保留版权）** | LLM 学生代理模拟学习者作答数据与认知记忆 | **仅参考学术论文理念，严禁拷贝源码（Exclude Code）** |
+
+---
+
+## 三、如何把 `OmniEdu`（4B / 9B / 27B）直接插进 **问学 · EduHarness**
+
+### 1. 本地或内网启动 OmniEdu OpenAI 兼容推理服务（例如 vLLM / Ollama）
+参照 [`haolpku/Omni-Edu`](https://github.com/haolpku/Omni-Edu) 官方文档启动 OpenAI 兼容端口（例如 `http://127.0.0.1:8000/v1`）。
+
+### 2. 通过 `providers.py` 直接按教学任务类型调用（自动受考核锁保护）
+```python
+from education_harness.providers import OpenAICompatibleEduProvider, ProviderConfig
+
+provider = OpenAICompatibleEduProvider(
+    ProviderConfig(
+        provider_name="omniedu-local",
+        base_url="http://127.0.0.1:8000/v1",
+        model="OmniEdu-9B",
+    )
+)
+
+# 支持多模态图片（如学生手写作业/实验观察单）+ 课程原件引用约束
+payload = provider.build_payload(
+    user_text="请诊断这位学生对‘电风扇是否是具身智能’的作答漏洞，不要直接给标准答案。",
+    task="diagnose_and_correct",
+    image_urls=["https://example.local/student_worksheet.png"],
+    context_citations=["sample_L01_slides.txt | sample-1.0.0 | P2"],
+    assessment_locked=False,
+)
+```
+> **安全联动**：当正式考核激活（`assessment_locked=True`）时，调用 `multihint` 或 `solve_reasoned` 将被客户端适配层直接抛出 `PermissionError` 拦截，绝不泄露提示或标准答案。
+
+### 3. 联合评测（本仓库控制面门禁 + OmniEdu 12 项教育基准）
+- 运行本仓库控制面与红线评测并导出 Markdown 报告：
+  ```bash
+  PYTHONPATH=src python3 -m education_harness.cli eval-report
+  ```
+- 运行底层模型学科/辅导基准（直接复用上游，不重造）：
+  ```bash
+  pip install "omniedu[eval]"
+  omniedu eval --list   # K12-Bench, MathTutorBench, EDUMATH, LongTutor 等
+  ```

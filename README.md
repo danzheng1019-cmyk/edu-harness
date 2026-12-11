@@ -35,6 +35,7 @@
 - **[04 · 全角色使用说明：开发者 / 管理员 / 参训学员 (`docs/04_USER_AND_OPERATOR_MANUAL.md`)](docs/04_USER_AND_OPERATOR_MANUAL.md)**
 - **[05 · 四层评测金字塔、防作弊红队与开源治理 (`docs/05_EVALUATION_AND_GOVERNANCE.md`)](docs/05_EVALUATION_AND_GOVERNANCE.md)**
 - **[06 · 功能实拍演示与课堂 / Codex 使用指南 (`docs/06_DEMO_AND_CLASSROOM_GUIDE.md`)](docs/06_DEMO_AND_CLASSROOM_GUIDE.md)**
+- **[07 · 生态对接与不重复造轮子指南：OmniEdu / GenMentor 融合 (`docs/07_ECOSYSTEM_AND_INTEGRATION.md`)](docs/07_ECOSYSTEM_AND_INTEGRATION.md)**
 
 ---
 

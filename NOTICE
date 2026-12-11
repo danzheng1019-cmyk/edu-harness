@@ -12,9 +12,11 @@ Third-Party Attributions & Compatible Open Standards:
    Used and adapted with attribution in `skills/edu-grill-me/SKILL.md`.
 3. Model Context Protocol (https://github.com/modelcontextprotocol/modelcontextprotocol)
    License: Apache-2.0 / MIT.
-4. Pedagogical Skill Patterns Referenced:
+4. Pedagogical Skill & Ecosystem Patterns Referenced (Permissive Licenses):
    - `bstellato/ai-teaching-skills` (MIT)
    - `learning-commons-org/agent-skills` & `anthropics/k12-teacher-skills` (Apache-2.0)
+   - `haolpku/Omni-Edu` (Apache-2.0 — 4-pillar educational task taxonomy, OpenAI-compatible multimodal backbone bridge & benchmark report inspiration)
+   - `GeminiLight/gen-mentor` (CC0-1.0 — goal-oriented prerequisite skill-graph scheduling pattern)
 
 Private Curriculum Boundary Notice:
 No proprietary curriculum files, third-party K12 training slides, trainee recordings,
