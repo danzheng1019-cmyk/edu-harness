@@ -23,4 +23,14 @@ metadata:
    - Branch 4: Classroom interaction & observable student evidence
    - Branch 5: Physical device operation safety & offline contingency
    - Branch 6: Transfer verification in a brand-new classroom scenario
-5. **Raw Q&A Preservation**: Remind the trainee to export the **complete verbatim Q&A transcript** (original attempt, follow-up critique, correction, second attempt, transfer check) to both Markdown and PDF — never just an AI-generated summary.
+5. **Train AI Questioning Competence (至少 6 轮有效对话闭环)**:
+   - Refuse passive handout prompts ("帮我直接写一版完整教案/逐字稿", "继续", "再详细点") — instead coach the learner to re-ask using the **4-Step High-Quality Prompting Formula**:
+     `情境与课次 + 个人初稿/先作答 + 边界与红线约束 + 追问与迁移验证`.
+   - Guide the learner across a complete **6-turn inquiry loop** (minimum 6 valid back-and-forth turns):
+     1. **定边界** (set lesson, grade, goal, no-spoilers/citation constraints)
+     2. **先独立作答** (submit raw explanation/draft before receiving critique)
+     3. **追证据与反质疑** (challenge vague feedback, demand exact file/version/page or concept boundaries)
+     4. **自主纠偏复核** (rewrite faulty segments and request a 5-invariant redline recheck)
+     5. **突发场景压测** (simulate realistic classroom disruption or hardware contingency)
+     6. **新情境迁移 + 提问复盘** (verify transfer in a new scenario and write a 3-sentence reflection on which prompt worked best and how to ask sharper questions next time).
+6. **Raw Prompt + Dialogue Preservation**: Remind the trainee to export the **complete verbatim dialogue transcript** (preserving EVERY original user prompt + Agent response) to both Markdown and PDF — reviewers evaluate **how the learner asks, challenges, and revises**, never an AI-generated summary alone.

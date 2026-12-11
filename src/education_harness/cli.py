@@ -12,6 +12,7 @@ from .db import HarnessDB
 from .engine import EducationHarnessEngine
 from .evals import render_eval_markdown_report, run_benchmark_eval
 from .ingest import ingest_json_curriculum
+from .questioning import DEFAULT_MIN_VALID_TURNS, audit_dialogue_file
 from .api import TraineeAPI
 from .mcp_server import serve
 
@@ -63,6 +64,10 @@ def main(argv: list[str] | None = None) -> int:
     p_audit = sub.add_parser("audit-public", help="Audit public OSS export directory for secrets/private IP")
     p_audit.add_argument("--target", default=str(_default_harness_root()))
 
+    p_dlg = sub.add_parser("audit-dialogue", help="Audit raw learner-Agent dialogue transcript for 6-turn AI questioning competence")
+    p_dlg.add_argument("file", help="Path to raw Markdown or JSON dialogue transcript")
+    p_dlg.add_argument("--min-turns", type=int, default=DEFAULT_MIN_VALID_TURNS)
+
     args = parser.parse_args(argv)
 
     if args.command == "mcp-serve":
@@ -81,6 +86,11 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "audit-public":
         res = audit_public_export(args.target)
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+        return 0 if res["passed"] else 1
+
+    if args.command == "audit-dialogue":
+        res = audit_dialogue_file(args.file, min_valid_turns=args.min_turns)
         print(json.dumps(res, ensure_ascii=False, indent=2))
         return 0 if res["passed"] else 1
 

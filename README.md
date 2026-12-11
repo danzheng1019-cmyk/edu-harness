@@ -70,9 +70,10 @@ python3 -m education_harness --db "$DB_PATH" seed-sample examples/sanitized_samp
 python3 -m education_harness --db "$DB_PATH" provision demo_t01 "样例学员" "第1组" "L01"
 python3 -m education_harness --db "$DB_PATH" call demo_t01 get_next_task req-task-1
 
-# 3. 运行全量自动化测试、8 项离线质量门槛评测与公私边界/断链审计
+# 3. 运行全量自动化测试、8 项离线质量门槛评测、6 轮 AI 提问对话审计与公私边界扫描
 python3 -m unittest discover -s tests -v
-python3 -m education_harness.cli eval
+python3 -m education_harness.cli eval-report
+python3 -m education_harness.cli audit-dialogue /path/to/raw_dialogue.md --min-turns 6
 python3 -m education_harness.cli audit-public
 ```
 
