@@ -1,0 +1,7 @@
+Page 1
+Observe First Before Guessing
+Before waking the physical robot, ask students to predict what it can sense and do, then check against real observable evidence.
+
+Page 2
+AI vs Embodied AI vs Ordinary Switch Machine
+An ordinary electric fan moves when switched on, but it does not perceive the environment or make judgments. Embodied intelligence senses, judges, and acts through a physical body. 电风扇的开关示例用于区分固定运动与依靠感知、判断和行动的系统。

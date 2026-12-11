@@ -1,0 +1,21 @@
+AI Education Harness
+Copyright (c) 2026 Project Contributors
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-Party Attributions & Compatible Open Standards:
+1. Agent Skills Open Specification (agentskills.io / agentskills/agentskills)
+   License: Apache-2.0 (code) / CC-BY-4.0 (specification documentation).
+2. Matt Pocock - `grill-me` / `grilling` skill pattern (https://github.com/mattpocock/skills)
+   Copyright (c) 2026 Matt Pocock
+   License: MIT.
+   Used and adapted with attribution in `skills/edu-grill-me/SKILL.md`.
+3. Model Context Protocol (https://github.com/modelcontextprotocol/modelcontextprotocol)
+   License: Apache-2.0 / MIT.
+4. Pedagogical Skill Patterns Referenced:
+   - `bstellato/ai-teaching-skills` (MIT)
+   - `learning-commons-org/agent-skills` & `anthropics/k12-teacher-skills` (Apache-2.0)
+
+Private Curriculum Boundary Notice:
+No proprietary curriculum files, third-party K12 training slides, trainee recordings,
+personal data, or credentials are bundled in this open-source distribution.

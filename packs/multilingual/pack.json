@@ -1,0 +1,19 @@
+{
+  "pack_id": "multilingual",
+  "version": "1.0.0",
+  "name_zh": "多语言与双语 CLIL 教学包",
+  "name_en": "Multilingual & Bilingual CLIL Teaching Pack",
+  "summary_zh": "支持以中文为主体扩展多语言教学：外语情景角色扮演（Roleplay）、口语/书面语错因解释、CEFR分级改写、双语CLIL术语表与跨语种课程知识库溯源。",
+  "summary_en": "Chinese-first multilingual & CLIL pedagogy pack supporting scenario roleplay, mistake explanation, CEFR leveling, bilingual terminology sync, and cross-lingual citation grounding.",
+  "target_learners": ["外语学习者（K12与成人）", "双语/国际学校教师", "CLIL跨学科教师", "出海教育培训团队"],
+  "supported_locales": ["zh-CN", "en-US", "zh-TW", "ja-JP", "es-ES"],
+  "core_workflows": [
+    "外语学习：真实情景 Roleplay -> 原始表达留痕 -> 错因解析（Explain My Answer） -> 变体情景迁移复述",
+    "双语/CLIL 备课：中文主干教案 + 目标语核心术语表 -> 双语PPT/逐字稿同步 -> 跨语种原件页码引用"
+  ],
+  "safety_redlines": [
+    "跨语种翻译科学术语时必须核对权威词表，禁止直译扭曲科学定义",
+    "跨语种引用课程原件时必须保留源语言文件名、版本号与原始页码"
+  ],
+  "human_gates": ["双语教研员术语与文化适配终审", "真实口语/双语试讲人工评定"]
+}

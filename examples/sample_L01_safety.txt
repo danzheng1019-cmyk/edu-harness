@@ -1,0 +1,3 @@
+Page 1
+Safety and Human Responsibility
+Maintain a 1-meter safety zone around moving hardware. Teachers operate physical controllers; humans remain responsible for verifying AI outputs and ensuring classroom safety. 该距离只属于合成演示案例。真实课堂遵循实际设备操作规程。

@@ -1,0 +1,20 @@
+{
+  "pack_id": "k12-subjects",
+  "version": "1.0.0",
+  "name_zh": "K12 全年龄段学科教育包",
+  "name_en": "K12 Full-Age Discipline Education Pack",
+  "summary_zh": "覆盖小学、初中、高中全年龄段语文、数学、英语、理化生、史地政与信息技术学科：苏格拉底启发、分步错因定位、写作过程留痕与未成年人隐私数据门禁。",
+  "summary_en": "Elementary through high school discipline tutoring across humanities and STEM with Socratic scaffolding, step-level misconception diagnosis, writing provenance, and minor-privacy gates.",
+  "target_learners": ["小学（1-6年级）", "初中（7-9年级）", "高中（10-12年级）", "K12学科教师"],
+  "supported_locales": ["zh-CN", "en-US"],
+  "core_workflows": [
+    "学段认知负荷自动校准（低段具象启发 / 初中结构拆解 / 高中严密推演）",
+    "解题不直接吐答案：定位首个逻辑断点 -> 最小提示脚手架 -> 同类变式迁移校验",
+    "文科写作过程留痕与阅读难度分级（Lexile / 新课标分级）"
+  ],
+  "safety_redlines": [
+    "禁止替中小学生直接代写作业或直接输出考试标准答案",
+    "未成年人学生端数据严禁用于公开模型训练，须独立权限与监护人授权"
+  ],
+  "human_gates": ["监护人知情同意与未成年人账户授权", "教师学情干预与期末综合评价"]
+}

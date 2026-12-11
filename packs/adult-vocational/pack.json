@@ -1,0 +1,19 @@
+{
+  "pack_id": "adult-vocational",
+  "version": "1.0.0",
+  "name_zh": "成人教育、高校与职业技能实训包",
+  "name_en": "Adult, Higher-Ed & Vocational Upskilling Pack",
+  "summary_zh": "面向高校本硕、职场技能跃迁、企业内训与职业能力认证：岗位交付物倒推、已掌握跳过、15-30分钟高反馈微任务、作品集与真实情境迁移验证。",
+  "summary_en": "Outcome-driven higher-ed, corporate training, and vocational certification featuring job-task backward design, mastery skipping, 15-30 min micro-drills, and portfolio defense.",
+  "target_learners": ["高校大学生/研究生", "职场技能转型者", "企业新员工与售前/讲师", "职业资格实训学员"],
+  "supported_locales": ["zh-CN", "en-US"],
+  "core_workflows": [
+    "真实岗位交付倒推 -> 基线诊断（跳过已掌握技能） -> 15-30分钟高反馈实战任务",
+    "作品集/案例答辩追问（Grill Me） -> 隔离合规/专业考核 -> 企业导师人工签审认证"
+  ],
+  "safety_redlines": [
+    "禁止以观看视频时长或聊天轮次冒充岗位能力达成",
+    "内部岗位认证必须明确标注适用范围，不冒充国家法定职业资格或学历学位"
+  ],
+  "human_gates": ["业务导师真实作品集与答辩评审", "企业/机构最终上岗准入签审"]
+}

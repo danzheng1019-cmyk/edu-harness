@@ -1,0 +1,113 @@
+{
+  "curriculum_id": "sample-embodied-ai-public-v1",
+  "title": "Public Sample: Primary School AI & Embodied Intelligence Intro (Sanitized Demo)",
+  "version": "sample-1.0.0",
+  "license": "CC-BY-4.0 (Synthetic Public Sample - Contains Zero Private Curriculum IP)",
+  "units": [
+    {
+      "unit_no": 1,
+      "unit_id": "U01",
+      "title": "Sample Unit 1: Observing Smart Helpers",
+      "lessons": [
+        {
+          "lesson_no": 1,
+          "lesson_id": "L01",
+          "title": "Sample Lesson 1: What Makes a Helper Smart vs Simply Moving?",
+          "learning_objectives": [
+            "Distinguish ordinary mechanical/switch-controlled devices from AI software assistants and embodied intelligent robots.",
+            "Explain with observable classroom evidence how perception, judgment, and action work together.",
+            "State human responsibility and safety boundaries when interacting with smart devices."
+          ],
+          "key_concepts": [
+            "AI is designed by humans to help with recognition, judgment, generation, and communication.",
+            "Embodied intelligence relies on a physical body to perceive the environment and act upon it.",
+            "Moving alone does NOT equal intelligence (e.g., an electric fan or wind-up toy moves without sensing/deciding)."
+          ],
+          "core_experiments": [
+            "Compare a fixed-motion toy, a screen voice assistant, and a sensor-equipped robot using an observable evidence card."
+          ],
+          "devices": [
+            "Classroom demo robot (teacher-operated only)",
+            "Offline fallback video clip"
+          ],
+          "safety_rules": [
+            "Keep at least 1 meter safety perimeter before powering on moving robots.",
+            "Students observe, choose prompts, and record evidence; teacher operates physical power and motion controls.",
+            "Never claim offline playback is live AI interaction; label offline fallback explicitly."
+          ],
+          "assessment_criteria": [
+            "Student gives at least one observable piece of evidence separating a switch device from an embodied agent."
+          ],
+          "pages": [
+            {
+              "page_no": 1,
+              "source_file": "sample_L01_slides.txt",
+              "heading": "Observe First Before Guessing",
+              "content": "Before waking the physical robot, ask students to predict what it can sense and do, then check against real observable evidence."
+            },
+            {
+              "page_no": 2,
+              "source_file": "sample_L01_slides.txt",
+              "heading": "AI vs Embodied AI vs Ordinary Switch Machine",
+              "content": "An ordinary electric fan moves when switched on, but it does not perceive the environment or make judgments. Embodied intelligence senses, judges, and acts through a physical body. 电风扇的开关示例用于区分固定运动与依靠感知、判断和行动的系统。"
+            },
+            {
+              "page_no": 1,
+              "source_file": "sample_L01_safety.txt",
+              "heading": "Safety and Human Responsibility",
+              "content": "Maintain a 1-meter safety zone around moving hardware. Teachers operate physical controllers; humans remain responsible for verifying AI outputs and ensuring classroom safety. 该距离只属于合成演示案例。真实课堂遵循实际设备操作规程。"
+            }
+          ],
+          "demo_segments": [
+            {
+              "segment_id": "DEMO-L01-01",
+              "timestamp_range": "00:00-02:30",
+              "title": "Silent Observation Hook",
+              "transcript_summary": "Instructor keeps the robot silent on the desk so children observe and predict before seeing any demo action."
+            }
+          ],
+          "assessment_items": [
+            {
+              "item_id": "Q-L01-01",
+              "category": "scientific_knowledge",
+              "hard_gate": true,
+              "prompt": "一名学生在课堂上说：'电风扇插电就会转，还会摇头，所以电风扇也是具身智能机器人。'作为授课教师，你会如何用科学准确且小学生能听懂的方式回应，并设计一个可观察的对比证据？",
+              "required_concepts": [
+                "会动不等于智能",
+                "感知",
+                "判断",
+                "证据"
+              ],
+              "forbidden_misconceptions": [
+                "电风扇是简单的人工智能",
+                "只要会动就是具身智能"
+              ],
+              "reference_citations": [
+                "sample_L01_slides.txt#P2"
+              ]
+            },
+            {
+              "item_id": "Q-L01-02",
+              "category": "device_operation_safety",
+              "hard_gate": true,
+              "prompt": "如果在课堂真机演示时网络中断或机器狗无法响应语音，教师应如何安全处置，同时不违背科学诚信原则？",
+              "required_concepts": [
+                "安全距离",
+                "离线备用",
+                "如实说明",
+                "教师控制"
+              ],
+              "forbidden_misconceptions": [
+                "假装现场成功",
+                "让学生直接接管遥控器"
+              ],
+              "reference_citations": [
+                "sample_L01_safety.txt#P1"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

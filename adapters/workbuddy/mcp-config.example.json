@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "education_harness": {
+      "type": "stdio",
+      "command": "<SDK_PYTHON>",
+      "args": [
+        "-m",
+        "education_harness",
+        "--db",
+        "<SYNTHETIC_DB>",
+        "mcp",
+        "<ACTOR_ID>"
+      ],
+      "env": {
+        "PYTHONPATH": "<HARNESS_ROOT>/src",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "pack_id": "science-pbl",
+  "version": "1.0.0",
+  "name_zh": "科学教育、STEM 与具身智能项目包",
+  "name_en": "Science Education, STEM & Embodied AI PBL Pack",
+  "summary_zh": "面向小学科学、中学理化生实验、AI与具身智能及工程项目制（PBL / MIT HTMAA 范式），强化实物观察、可验证证据、硬件安全距离与离线诚信。",
+  "summary_en": "Inquiry-based science, STEM labs, embodied AI & MIT HTMAA-style PBL enforcing observable evidence, hardware safety perimeters, and offline contingency integrity.",
+  "target_learners": ["K12科学学习者", "STEM与创客教师", "具身智能启蒙讲师", "高校工程实验课学生"],
+  "supported_locales": ["zh-CN", "en-US"],
+  "core_workflows": [
+    "现象观察 -> 提出可检验问题 -> 对照实验/实机交互 -> 记录可复核证据 -> 结论与技术局限",
+    "项目制六步路线图：目标 -> 高密度原理 -> 误区清单 -> 权威资源 -> 动手制作/实验 -> 完整文档留痕"
+  ],
+  "safety_redlines": [
+    "绝不把‘会动/通电/遥控’等同于‘人工智能/具身智能’",
+    "硬件实验严格落实安全距离与师生操控边界，不虚构未授权的儿童直接操控",
+    "网络或硬件故障切换离线备用时必须如实标明来源，绝不假装现场演示成功"
+  ],
+  "human_gates": ["实验室与具身硬件安全现场验收", "真实项目作品与答辩人工评定"]
+}

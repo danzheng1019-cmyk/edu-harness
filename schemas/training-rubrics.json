@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0.0",
+  "note": "All scoring weights and thresholds are configurable proposals pending final Teaching Research Group (教研组) sign-off. Lesson award scoring and graduation composite scoring are strictly separated and must never be double-counted.",
+  "lesson_evaluation_weights": {
+    "status": "proposed_pending_signoff",
+    "peer_group_weight": 0.20,
+    "public_cohort_weight": 0.30,
+    "teaching_research_weight": 0.50,
+    "exclude_self_evaluation": true,
+    "anomaly_deviation_threshold": 15.0,
+    "required_peer_qualitative_fields": [
+      "strengths_worth_learning",
+      "weaknesses_or_gaps",
+      "how_i_would_improve_if_teaching"
+    ]
+  },
+  "lesson_rubric_variants": {
+    "desktop_pdf_20261210": {
+      "source": "内部岗前培训方案（需由使用方另行提供）",
+      "status": "proposed_pending_signoff",
+      "total_points": 100,
+      "dimensions": [
+        {"id": "scientific_accuracy", "label": "科学知识与原理准确性", "max_score": 20},
+        {"id": "objectives_and_design", "label": "教学目标与教学设计", "max_score": 15},
+        {"id": "language_and_expression", "label": "教学语言与课堂表达", "max_score": 15},
+        {"id": "heuristic_interaction", "label": "启发式教学与课堂互动", "max_score": 15},
+        {"id": "project_and_device", "label": "项目实践与设备操作", "max_score": 20},
+        {"id": "innovation_and_style", "label": "教学创新与个人特色", "max_score": 10},
+        {"id": "norms_and_professionalism", "label": "教学规范与专业素养", "max_score": 5}
+      ]
+    },
+    "conversation_draft_20261211": {
+      "source": "2026-12-11 conversation directive",
+      "status": "proposed_pending_signoff",
+      "total_points": 100,
+      "dimensions": [
+        {"id": "scientific_accuracy", "label": "科学准确性", "max_score": 20},
+        {"id": "objectives_and_design", "label": "教学目标与设计", "max_score": 15},
+        {"id": "language_and_expression", "label": "教学表达", "max_score": 15},
+        {"id": "heuristic_interaction", "label": "课堂互动", "max_score": 15},
+        {"id": "project_and_device", "label": "设备实操与项目实践", "max_score": 15},
+        {"id": "pacing_and_organization", "label": "节奏组织", "max_score": 10},
+        {"id": "innovation_and_style", "label": "教学创新", "max_score": 10}
+      ]
+    }
+  },
+  "graduation_composite_proposal": {
+    "status": "proposed_pending_signoff",
+    "purpose": "Internal pre-service graduation assessment ONLY (separate from lesson award ranking; never double-count)",
+    "total_points": 100,
+    "components": [
+      {"id": "attendance", "label": "出勤", "weight": 5},
+      {"id": "common_knowledge", "label": "公共知识", "weight": 15},
+      {"id": "agent_special_assessment", "label": "Agent专项考核", "weight": 20, "hard_pass_required": true},
+      {"id": "slides_and_lesson_plan", "label": "课件与教学设计", "weight": 15},
+      {"id": "microteaching_rehearsal", "label": "磨课表现", "weight": 10},
+      {"id": "device_safety_practice", "label": "设备安全实操", "weight": 15, "hard_pass_required": true, "human_review_required": true},
+      {"id": "full_lesson_video", "label": "完整标准课时录像", "weight": 20, "human_review_required": true}
+    ]
+  },
+  "certificates_and_awards_policy": {
+    "cash_prizes_allowed": false,
+    "standalone_recording_collection_award_allowed": false,
+    "certificate_types": [
+      {
+        "id": "pre_service_completion",
+        "name": "内部岗前培训结业证书",
+        "scope": "仅证明完成本项目内部岗前培训，非国家教师资格、职业资格或高校学分认证",
+        "human_signoff_required": true
+      },
+      {
+        "id": "lesson_teaching_qualification",
+        "name": "课程教学能力考核合格证书",
+        "scope": "指定课时内部教学准入，须人工审核实操与真实试讲并另行授权，Agent不得自动授予",
+        "human_signoff_required": true
+      },
+      {
+        "id": "outstanding_trainee_honor",
+        "name": "优秀学员荣誉证书",
+        "scope": "荣誉证书、实物奖品及优先实践机会，无现金奖金",
+        "human_signoff_required": true
+      }
+    ]
+  }
+}

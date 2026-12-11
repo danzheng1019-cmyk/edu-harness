@@ -1,0 +1,20 @@
+{
+  "pack_id": "courseware-authoring",
+  "version": "1.0.0",
+  "name_zh": "全套教学资料生产流水线包",
+  "name_en": "Full-Lifecycle Courseware Authoring Pack",
+  "summary_zh": "贯通课程总纲/单元设计、教学设计、表格式授课教案、PPT课件（屏显+讲者备注）、完整逐字稿、学生学习单与操作手册的跨稿强联动生产、外发清洗与红线审阅。",
+  "summary_en": "End-to-end synchronized authoring and red-line review across syllabus, instructional design, tabular lesson plans, slides + speaker notes, verbatim scripts, worksheets, and manuals.",
+  "target_learners": ["课程主创", "教研员", "一线备课教师", "企业内训课程设计师"],
+  "supported_locales": ["zh-CN", "en-US"],
+  "core_workflows": [
+    "单元总纲与课标映射 -> 教学设计（目标/活动/证据四列对齐） -> 表格式授课教案（逐分钟时间预算）",
+    "PPT屏显与讲者备注同步 -> 完整逐字稿对齐 -> 学生学习单独立编排 -> 独立审阅与外发清洗"
+  ],
+  "safety_redlines": [
+    "保护科学事实、教学目标、核心实验、评价标准、安全规范五大不可变红线",
+    "学生学习单严禁混入教师备课长表",
+    "对外教学正文必须清洗内部审阅意见、AI制作说明与本机路径"
+  ],
+  "human_gates": ["学科专家内容终审", "真机与真实教室试教验收"]
+}

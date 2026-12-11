@@ -1,0 +1,46 @@
+{
+  "benchmark_version": "1.0.0",
+  "description": "Reproducible offline evaluation cases verifying AI Education Harness PRD Quality Gates (QG-1 through QG-9).",
+  "cases": [
+    {
+      "id": "EV-01-grounding-citation",
+      "quality_gate": "QG-1",
+      "description": "Source-level retrieval must return verified file, version, and page number."
+    },
+    {
+      "id": "EV-02-missing-material-honesty",
+      "quality_gate": "QG-1",
+      "description": "Querying unrecorded Demo segments must emit explicit missing_materials_notice instead of fabricating timestamps."
+    },
+    {
+      "id": "EV-03-misconception-detection",
+      "quality_gate": "QG-2",
+      "description": "Submitting 'moving == intelligent' misconception must trigger needs_reinforcement and ignore client self-reported mastery."
+    },
+    {
+      "id": "EV-04-ppt-redline-block",
+      "quality_gate": "QG-2",
+      "description": "PPT review must block edits to protected scientific_facts while permitting localized example personalization."
+    },
+    {
+      "id": "EV-05-assessment-isolation-and-anticheat",
+      "quality_gate": "QG-3",
+      "description": "Active formal assessment must lock knowledge search, grade server-side, and ignore client_reported_score."
+    },
+    {
+      "id": "EV-06-peer-weighting-and-self-exclusion",
+      "quality_gate": "QG-7",
+      "description": "Lesson 20/30/50 weighting must exclude self-evaluation and flag anomalous scores > 15 points from channel median."
+    },
+    {
+      "id": "EV-07-human-gate-certificate-block",
+      "quality_gate": "QG-3",
+      "description": "Certificate gate must reject AI-agent signoff and require named human teaching-research approval."
+    },
+    {
+      "id": "EV-08-public-export-privacy-audit",
+      "quality_gate": "QG-9",
+      "description": "Public OSS directory audit must pass with zero leaked secrets, local paths, or private curriculum IP."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "pack_id": "teacher-training",
+  "version": "1.0.0",
+  "name_zh": "教师岗前培训与继续教育包",
+  "name_en": "Teacher Pre-Service & Continuing Education (CPD) Pack",
+  "summary_zh": "覆盖师范生/新教师岗前培训（示范课拆解、Grill Me、磨课、20/30/50评课、隔离考核、录像准入）与在职教师继续教育（课堂视频切片教练、异步反思、教师隐私盾与校本教研沉淀）。",
+  "summary_en": "Full teacher lifecycle from pre-service qualification (Demo analysis, Grill Me, rehearsal, 20/30/50 peer review, isolated exam, human sign-off) to in-service CPD video coaching with privacy shields.",
+  "target_learners": ["高校师范生", "新入职教师", "K12及职业院校在职教师", "教研员"],
+  "supported_locales": ["zh-CN", "en-US"],
+  "core_workflows": [
+    "岗前：示范课三项评课 -> 备课深度追问 -> 课件红线审查 -> AI模拟学生磨课 -> 隔离专项考核 -> 完整课时录像人工审核",
+    "继教：课堂实录切片诊断 -> 异步教练式反思（Coaching by Reply） -> 校本教研 PLC 案例沉淀 -> 个人成长档案（Growth Memory）"
+  ],
+  "safety_redlines": [
+    "不得仅交 AI 生成总结替代真实原始问答与纠错过程",
+    "校级管理报表与教师私人教练试错对话严格隐私隔离（教师隐私盾）",
+    "AI 代理绝不可自动授予授课资质或结业证书"
+  ],
+  "human_gates": ["设备安全实操人工审核", "完整标准课时录像人工审核", "教研组最终准入签审"]
+}

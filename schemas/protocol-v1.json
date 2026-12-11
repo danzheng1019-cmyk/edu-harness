@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://education-harness.local/schemas/protocol-v1.json",
+  "title": "AI Education Harness Control Plane Protocol v1.0",
+  "description": "Model-agnostic, cross-harness protocol for mastery-based teacher & learner training with strict mode isolation, evidence-backed competency states, source-level provenance, and human-in-the-loop certification gates.",
+  "type": "object",
+  "properties": {
+    "protocol_version": {
+      "const": "1.0.0"
+    },
+    "session_modes": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "learning",
+          "rehearsal",
+          "assessment",
+          "classroom_live"
+        ]
+      },
+      "description": "Strict mode isolation. Formal 'assessment' mode prohibits answer/hint leakage and locks client-side score overrides."
+    },
+    "mastery_states": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "unverified",
+          "attempted",
+          "needs_reinforcement",
+          "mastered",
+          "transfer_verified"
+        ]
+      },
+      "description": "State transitions require verifiable attempt/evidence artifacts; self-report checkboxes alone cannot advance state to mastered or transfer_verified."
+    },
+    "gap_categories": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "scientific_knowledge",
+          "child_friendly_expression",
+          "instructional_design",
+          "device_operation_safety",
+          "transfer_application"
+        ]
+      }
+    },
+    "ppt_protected_invariants": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "scientific_facts",
+          "learning_objectives",
+          "core_experiments",
+          "assessment_criteria",
+          "device_safety_rules"
+        ]
+      },
+      "description": "Invariant lesson elements protected during PPT/lesson plan personalization."
+    },
+    "mcp_tools": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "const": [
+        "get_curriculum",
+        "get_lesson",
+        "search_knowledge",
+        "get_demo",
+        "get_teacher_profile",
+        "get_learning_goal",
+        "get_next_task",
+        "submit_attempt",
+        "review_ppt",
+        "start_assessment",
+        "submit_assessment",
+        "submit_artifact",
+        "get_review_status",
+        "get_certificate"
+      ]
+    },
+    "human_gate_invariants": {
+      "type": "object",
+      "properties": {
+        "agent_can_grant_qualification": {
+          "const": false
+        },
+        "client_self_reported_score_trusted": {
+          "const": false
+        },
+        "assessment_hints_allowed_during_attempt": {
+          "const": false
+        },
+        "self_evaluation_included_in_peer_average": {
+          "const": false
+        }
+      },
+      "required": [
+        "agent_can_grant_qualification",
+        "client_self_reported_score_trusted",
+        "assessment_hints_allowed_during_attempt",
+        "self_evaluation_included_in_peer_average"
+      ]
+    },
+    "tool_call": {
+      "type": "object",
+      "required": [
+        "request_id"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "arguments": {
+          "type": "object",
+          "description": "Per-tool arguments. Actor, mode, version and lesson scope come from the server state."
+        }
+      }
+    }
+  }
+}
