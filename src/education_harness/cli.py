@@ -12,6 +12,7 @@ from .db import HarnessDB
 from .engine import EducationHarnessEngine
 from .evals import render_eval_markdown_report, run_benchmark_eval
 from .ingest import ingest_json_curriculum
+from .interactive import render_interactive_file
 from .questioning import DEFAULT_MIN_VALID_TURNS, audit_dialogue_file
 from .api import TraineeAPI
 from .mcp_server import serve
@@ -68,6 +69,11 @@ def main(argv: list[str] | None = None) -> int:
     p_dlg.add_argument("file", help="Path to raw Markdown or JSON dialogue transcript")
     p_dlg.add_argument("--min-turns", type=int, default=DEFAULT_MIN_VALID_TURNS)
 
+    p_html = sub.add_parser("render-interactive", help="Render one offline HTML courseware file and audit its lesson plan")
+    p_html.add_argument("spec", help="Path to a teacher-authored lesson spec JSON")
+    p_html.add_argument("-o", "--output", required=True, help="Output HTML path; keep private courseware outside the repo")
+    p_html.add_argument("--allow-audit-fail", action="store_true", help="Write HTML even when the six-artifact audit fails")
+
     args = parser.parse_args(argv)
 
     if args.command == "mcp-serve":
@@ -93,6 +99,15 @@ def main(argv: list[str] | None = None) -> int:
         res = audit_dialogue_file(args.file, min_valid_turns=args.min_turns)
         print(json.dumps(res, ensure_ascii=False, indent=2))
         return 0 if res["passed"] else 1
+
+    if args.command == "render-interactive":
+        try:
+            res = render_interactive_file(args.spec, args.output, allow_audit_fail=args.allow_audit_fail)
+        except (OSError, ValueError, json.JSONDecodeError) as exc:
+            print(json.dumps({"ok": False, "error": str(exc)}, ensure_ascii=False), file=sys.stderr)
+            return 1
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+        return 0 if res["ok"] else 1
 
     db = HarnessDB(args.db)
     eng = EducationHarnessEngine(db)

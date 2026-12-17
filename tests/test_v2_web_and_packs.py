@@ -107,8 +107,9 @@ class V2FeaturesTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             home = Path(td)
             res = install_for_targets(["all"], home_dir=home)
-            self.assertEqual(res["installed"]["codex"]["skills_count"], 16)
-            self.assertEqual(res["installed"]["workbuddy"]["skills_count"], 16)
+            self.assertEqual(res["installed"]["codex"]["skills_count"], 17)
+            self.assertEqual(res["installed"]["workbuddy"]["skills_count"], 17)
+            self.assertTrue((home / ".agents" / "skills" / "edu-interactive-courseware" / "SKILL.md").exists())
             self.assertTrue((home / ".agents" / "skills" / "edu-grill-me" / "SKILL.md").exists())
             self.assertTrue((home / ".workbuddy" / "skills" / "pack-teacher-training" / "SKILL.md").exists())
             self.assertTrue((home / ".edu-harness" / "doubao" / "DOUBAO_FALLBACK_PROMPT_PACK.md").exists())

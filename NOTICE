@@ -17,6 +17,14 @@ Third-Party Attributions & Compatible Open Standards:
    - `learning-commons-org/agent-skills` & `anthropics/k12-teacher-skills` (Apache-2.0)
    - `haolpku/Omni-Edu` (Apache-2.0 — 4-pillar educational task taxonomy, OpenAI-compatible multimodal backbone bridge & benchmark report inspiration)
    - `GeminiLight/gen-mentor` (CC0-1.0 — goal-oriented prerequisite skill-graph scheduling pattern)
+   - Product patterns only, reimplemented in `interactive.py` (no source, example lessons, dictionaries, or media copied):
+     OpenMAIC (MIT, multi-role classroom interaction and explanation boards),
+     DeepTutor (Apache-2.0, next practice from a missed skill),
+     VisualLearning.Skill and Math-To-Manim (MIT, stepwise visual explanation),
+     StoryCraft (MIT, picture-book pages with a read-aloud) and OpenLingo (conversation practice types: match and cloze),
+     AutoPPT (MIT code; its sample courseware text is CC BY-NC-SA 4.0 and is not included).
+   - Not incorporated: html-interactive-courseware (no LICENSE file), MathLens (CC BY-NC 4.0),
+     banana-slides and FreeLingo (AGPL-3.0), Education Agent Skills (CC BY-SA 4.0).
 
 Private Curriculum Boundary Notice:
 No proprietary curriculum files, third-party K12 training slides, trainee recordings,

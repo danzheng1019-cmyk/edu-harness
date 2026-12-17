@@ -59,6 +59,7 @@ flowchart TB
 ### 4.1 依赖与许可证治理（SBOM 政策）
 - **允许引入**：`MIT`、`Apache-2.0`、`BSD-2-Clause`、`BSD-3-Clause`、`ISC`（文档允许 `CC-BY-4.0`）。
 - **严禁引入核心依赖**：`AGPL-3.0` / `GPL-3.0`（如 PrairieLearn、openedx-ai-extensions）、附带用户数品牌锁或反多租户商业限制的修改许可（如 open-webui、dify）、无明确 SPDX 许可的脚本/提示词仓库。
+- **严禁把受限教学内容并入本仓库**：CC BY-NC / CC BY-NC-SA 示例课件、CC BY-SA 技能正文、只有 README 声称许可但没有 LICENSE 文件的实现。可以按公开产品说明自己重写能力。
 - **版权致谢**：任何衍生自第三方开源项目（如 Matt Pocock `mattpocock/skills` MIT）的 Skill 或代码，必须在文件头与根 `NOTICE` 中保留原始版权声明。
 
 ### 4.2 公开发布至 GitHub 前强制检查清单（缺一不可）

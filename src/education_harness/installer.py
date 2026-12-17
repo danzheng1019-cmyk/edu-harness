@@ -16,7 +16,7 @@ def _harness_root() -> Path:
 def _copy_skill_tree(src_root: Path, dest_dir: Path) -> List[str]:
     dest_dir.mkdir(parents=True, exist_ok=True)
     installed: List[str] = []
-    # 1. Core 10 skills
+    # 1. Portable skills
     for sd in sorted((src_root / "skills").iterdir()):
         if sd.is_dir() and (sd / "SKILL.md").exists():
             target = dest_dir / sd.name

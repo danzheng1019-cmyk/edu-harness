@@ -8,7 +8,7 @@
 
 ```text
 education_harness/src/education_harness/
-├── __init__.py       # 包版本 (__version__=0.1.0) 与协议版本 (__protocol_version__=1.0.0)
+├── __init__.py       # 包版本 (__version__=0.5.0) 与协议版本 (__protocol_version__=1.0.0)
 ├── models.py         # 强类型领域模型: SessionMode, MasteryState, GapCategory, ReviewDecision, Citation, FeedbackCard, LearningTask
 ├── db.py             # SQLite + FTS5 三库建表、外键约束、审计日志 (HarnessDB)
 ├── ingest.py         # 公开合成 JSON 导入器 (原子事务回滚) 与私有课程结构化解析基础能力
@@ -17,12 +17,13 @@ education_harness/src/education_harness/
 ├── api.py            # 服务端 Actor 绑定安全外观 (TraineeAPI): 15 工具白名单、RESERVED 拦截、考核态锁死、幂等校验
 ├── mcp_server.py     # 官方 MCP Python SDK (FastMCP) stdio 传输适配层 (Python 3.9+ 兼容)
 ├── __main__.py       # 受信任管理员与学员统一入口 (seed-sample / import-pilot / provision / human-review / call / mcp)
-├── cli.py            # 快捷 CLI 入口 (ingest-sample / curriculum / search / next-task / eval / audit-public / mcp-serve)
+├── cli.py            # 快捷 CLI 入口 (ingest-sample / curriculum / search / next-task / eval / eval-report / audit-public / audit-dialogue / render-interactive / mcp-serve)
+├── interactive.py    # 单文件互动课件渲染器：连线/分类/排序/填空 + 逐字稿教案；不写掌握度状态机
 ├── evals.py          # 可复现离线质量门槛评测运行器 (对齐 PRD QG-1～QG-9)
 └── audit.py          # 公私边界、密钥安全与 Markdown 相对断链自动扫描器
 
 配套开源治理与 CI 文件：
-- `.github/workflows/check.yml`（GitHub Actions 自动运行 `unittest` + `eval` + `audit-public`）
+- `docs/ci/github-actions-check.yml`（工作流模板；授予 workflow 权限前不要放回 `.github/workflows/`，也不要为了启用 CI 改仓库权限）
 - `mcp-dependencies.observed.json`（实测 MCP 传递依赖 SBOM 快照）
 - `CONTRIBUTING.md` / `SECURITY.md` / `LICENSE` / `NOTICE`
 ```

@@ -27,6 +27,9 @@ python3 -m education_harness --db "$DB_PATH" call demo_t01 get_next_task req-tas
 python3 -m unittest discover -s tests -v
 python3 -m education_harness.cli eval
 python3 -m education_harness.cli audit-public
+
+# 5. 渲染公开合成样例为单文件互动课件（输出可改到任意路径；本校课件不要写回仓库）
+python3 -m education_harness.cli render-interactive examples/interactive_paper_boat.json -o /tmp/paper-boat.html
 ```
 
 如需启用官方 MCP `stdio` 传输（供 Codex / WorkBuddy 连接），在独立虚拟环境中安装可选依赖：

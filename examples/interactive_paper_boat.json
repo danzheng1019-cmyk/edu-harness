@@ -1,0 +1,147 @@
+{
+  "lesson_id": "SAMPLE-PAPER-BOAT",
+  "title": "小纸船与风：先看再猜",
+  "grade_band": "小学低段",
+  "subject": "科学观察与语言启蒙",
+  "locale": "zh-CN",
+  "target_locale": "en-US",
+  "target_duration_minutes": 20,
+  "packs": ["k12-subjects", "science-pbl", "multilingual", "courseware-authoring"],
+  "citation": {
+    "source_file": "examples/interactive_paper_boat.json",
+    "version": "sample-1.0.0",
+    "page_no": 1
+  },
+  "objectives": [
+    "能指出哪一句是眼睛看见的，哪一句是自己猜的。",
+    "能按顺序做一次小纸船观察，并把看见的写成一句话。"
+  ],
+  "visual_steps": [
+    "先看：船动了没有",
+    "再记：用一句话写下你看见的",
+    "后分：这句是观察还是猜测",
+    "最后核：换个方向再吹一次"
+  ],
+  "story_pages": [
+    {
+      "narration_zh": "水洼边停着一只小纸船，它还没有动。",
+      "line_target": "A paper boat sits still.",
+      "read_aloud": "指着纸船，只问孩子看见了什么。"
+    },
+    {
+      "narration_zh": "小朋友轻轻吹气，纸船往前挪了一点。",
+      "line_target": "A soft puff. The boat moves.",
+      "read_aloud": "吹完先停住，让孩子自己说。"
+    },
+    {
+      "narration_zh": "孩子说：「我看见船动了。」他没说这是魔法。",
+      "line_target": "I see the boat move.",
+      "read_aloud": "带读这句英文，中文只用「看见」来解释。"
+    },
+    {
+      "narration_zh": "他写下这一句，还想明天换个方向再试。",
+      "line_target": "Write it down and try again.",
+      "read_aloud": "收束时约好下一次只改一个方向。"
+    }
+  ],
+  "interactions": [
+    {
+      "id": "m1",
+      "type": "match",
+      "skill_tag": "observe_vs_guess",
+      "prompt": "把左边的话连到右边：它是观察，还是猜测？",
+      "remediation": "请再挑一句只用眼睛能核对的话，先别解释原因。",
+      "pairs": [
+        {"left": "纸船往前挪了一点", "right": "观察"},
+        {"left": "一定是魔法在推船", "right": "猜测"}
+      ],
+      "choice_order": ["猜测", "观察"]
+    },
+    {
+      "id": "c1",
+      "type": "classify",
+      "skill_tag": "observe_vs_guess",
+      "prompt": "把卡片放进观察或猜测。",
+      "remediation": "已经发生、可以再看一次的，放进观察。",
+      "bins": ["观察", "猜测"],
+      "cards": [
+        {"text": "水面晃了一下", "bin": "观察"},
+        {"text": "船明天一定会到对岸", "bin": "猜测"},
+        {"text": "我的纸船是白色的", "bin": "观察"}
+      ],
+      "display_order": ["船明天一定会到对岸", "我的纸船是白色的", "水面晃了一下"]
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "skill_tag": "procedure_order",
+      "prompt": "把做小纸船观察的步骤排成可执行的顺序。",
+      "remediation": "先做能看见的动作，再写下结果。",
+      "steps": ["折一只小纸船", "把纸船放在浅水边", "朝船轻轻吹一口气", "写下船有没有移动"],
+      "display_steps": ["写下船有没有移动", "朝船轻轻吹一口气", "把纸船放在浅水边", "折一只小纸船"]
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "skill_tag": "record_evidence",
+      "prompt": "补全这句话。",
+      "remediation": "这个空要填眼睛已经看见的，不要填原因。",
+      "stem": "船动了。我先记下____，再讨论原因。",
+      "answers": ["看到的现象", "我看到的现象"]
+    }
+  ],
+  "activities": [
+    {"title": "1. 安静看纸船", "minutes": 5, "observable_evidence": "学生能指出纸船此刻有没有动"},
+    {"title": "2. 连线并分类", "minutes": 5, "observable_evidence": "学生把句子放进观察或猜测"},
+    {"title": "3. 步骤排序", "minutes": 5, "observable_evidence": "学生把四步排成可执行顺序"},
+    {"title": "4. 填空与迁移", "minutes": 5, "observable_evidence": "学生写下看见的，并说出下一次改什么"}
+  ],
+  "beats": [
+    {
+      "page_no": 1,
+      "screen_text": "小纸船还没有动。先看十秒。（observation）",
+      "speaker_notes": "打开单文件后先不讲原因。请学生只看纸船和水面。",
+      "script": "请先安静看十秒，先不要解释原因。我们今天只练习把看见的说出来。观察，英文是 observation。"
+    },
+    {
+      "page_no": 2,
+      "screen_text": "这句话是观察，还是猜测？（guess）",
+      "speaker_notes": "先让学生自己连线和分类，核对前不要念出搭配。",
+      "script": "请先自己把句子连到观察或猜测，做完再一起核对。猜测的英文是 guess。"
+    },
+    {
+      "page_no": 3,
+      "screen_text": "按顺序排一排：先做，再记录。",
+      "speaker_notes": "初始顺序是打乱的。学生排完再演示一遍。",
+      "script": "请把四步排成你真的能做的顺序。先别看答案。"
+    },
+    {
+      "page_no": 4,
+      "screen_text": "把证据写成一句话。（evidence）",
+      "speaker_notes": "填空核对后，若全对就进入换一个现象的迁移。",
+      "script": "请用一句话写下你看见的，这就是证据。证据的英文是 evidence。写完再想原因。"
+    }
+  ],
+  "worksheet_tasks": [
+    "用一句话写下纸船刚才怎样",
+    "圈出哪一句是在猜测",
+    "写下明天换方向时你要看什么"
+  ],
+  "operations": {
+    "safety_checklist": [
+      "只用浅盘或水洼，水深不超过手指第一节",
+      "吹气时不要对着同学",
+      "湿纸船用完放回纸盒"
+    ],
+    "offline_fallback": [
+      "本课件是单个 HTML 文件，断网后双击即可打开",
+      "不需要账号、服务器或外网字体"
+    ]
+  },
+  "glossary": [
+    {"source_term": "观察", "target_term": "observation"},
+    {"source_term": "猜测", "target_term": "guess"},
+    {"source_term": "证据", "target_term": "evidence"}
+  ],
+  "transfer_prompt": "四项都对了。请换一个新现象，只用一句话写下你看见的，先不要解释原因。"
+}
