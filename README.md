@@ -11,8 +11,8 @@
 ```
 
 > **公私边界铁律（必读）**
-> 本开源仓库（`edu-harness`）**仅包含**通用教育控制面协议、状态机引擎、6 大领域插件包、10 项可移植 `SKILL.md`、中文主体 Web 工作台与课堂双屏模式、三端适配器、评测/审计工具及人工合成脱敏样例。
-> **任何机构的私有课件知识库、第三方培训素材、真实学员问答与录像均严禁进入本开源仓库**——内部培训机构仅将私有课程包发给内部学员，并通过包外隔离路径本地导入。
+> 本开源仓库（`edu-harness`）**仅包含**通用教育控制面协议、状态机引擎、6 大领域插件包、11 项可移植 `SKILL.md`、中文主体 Web 工作台与课堂双屏模式、三端适配器、评测/审计工具及人工合成脱敏样例。
+> **任何机构的私有课件知识库、第三方培训素材、真实学员问答与录像均严禁进入本开源仓库**——内部培训机构仅将私有课程包发给内部学员，并通过包外隔离路径本地导入。用单文件渲染器生成的本校课件、逐字稿和学员作答同样留在包外，不得提交回本仓库。
 
 ---
 
@@ -57,7 +57,7 @@
 ```bash
 cd education_harness
 
-# 0. 一条命令安装至全部三端（Codex / WorkBuddy / 豆包零阻塞降级包，共 16 项可移植技能）
+# 0. 一条命令安装至全部三端（Codex / WorkBuddy / 豆包零阻塞降级包，共 17 项可移植技能）
 bash install.sh --target all
 
 # 1. 一键启动中文主体极简 Web 工作台与课堂双屏授课视图
@@ -75,6 +75,9 @@ python3 -m unittest discover -s tests -v
 python3 -m education_harness.cli eval-report
 python3 -m education_harness.cli audit-dialogue /path/to/raw_dialogue.md --min-turns 6
 python3 -m education_harness.cli audit-public
+
+# 4. 把合成样例渲染成单文件互动课件（连线 / 分类 / 排序 / 填空 + 教师逐字稿，双击即可打开）
+python3 -m education_harness.cli render-interactive examples/interactive_paper_boat.json -o /tmp/paper-boat.html
 ```
 
 ### 内部私有课程本地导入（仅管理员在包外路径操作，严禁入库公开）
@@ -93,6 +96,17 @@ PYTHONPATH=src python3 -m education_harness \
 - **OpenAI Codex（Tier 1 原生）**：[`adapters/codex/README.md`](adapters/codex/README.md)（`.agents/skills/` + `AGENTS.md` + Actor 绑定 MCP stdio）
 - **腾讯 WorkBuddy（Tier 2 轻量适配）**：[`adapters/workbuddy/README.md`](adapters/workbuddy/README.md)（`install_workbuddy.sh` + `CODEBUDDY.md` + MCP 模板，改规则后新建会话）
 - **豆包工作 / 个人版（Tier 3 零阻塞降级）**：[`adapters/doubao/DOUBAO_FALLBACK_PROMPT_PACK.md`](adapters/doubao/DOUBAO_FALLBACK_PROMPT_PACK.md)（附件 3 件套 + 可复制追问提示词）
+
+## 版本纪要
+
+包版本 **0.5.0**（`src/education_harness/__init__.py` 与 `pyproject.toml`）。控制面协议仍是 **1.0.0**，掌握度状态机、考核锁和人工签审没有改语义。v0.2–v0.4 的能力此前写在提交说明里，包版本字符串当时仍是 0.1.0；v0.5 起与里程碑对齐。
+
+| 里程碑 | 补了什么 |
+|---|---|
+| v0.2 | 中文主体的多语言控制面、六大领域包、Web 工作台与课堂双屏 |
+| v0.3 | OmniEdu 多模态桥接、GenMentor 式先修技能图路由、`eval-report` |
+| v0.4 | 6 轮 AI 提问标准、提示公式、`audit-dialogue` |
+| v0.5 | 单文件 HTML 互动课件（连线、拖拽分类、排序、填空）、同步教案/逐字稿、分步讲解、错因下一练、原创绘本式语言启蒙页。样例：[examples/interactive_paper_boat.html](examples/interactive_paper_boat.html) |
 
 ## 开源许可与贡献
 

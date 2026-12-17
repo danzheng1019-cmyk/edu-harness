@@ -73,3 +73,31 @@ payload = provider.build_payload(
   pip install "omniedu[eval]"
   omniedu eval --list   # K12-Bench, MathTutorBench, EDUMATH, LongTutor 等
   ```
+
+---
+
+## 四、v0.5 课堂互动与启蒙内容：只吸收能力，不并入受限材料（2026-12-17）
+
+v0.5 在 `interactive.py` 自行实现单文件 HTML 课件，并把它交回 `courseware-authoring` 的六件套审计。练习结果只产生「下一练」，不调用 `submit_attempt`，也不打开正式考核。领域包侧的衔接写在 `k12-subjects`、`science-pbl`、`multilingual` 与 `courseware-authoring` 的技能说明里。
+
+| 公开项目 | 核验许可 | 吸收的能力 | 本仓库的做法 |
+|---|---|---|---|
+| [THU-MAIC/OpenMAIC](https://github.com/THU-MAIC/OpenMAIC) | MIT | 课堂里可操作的互动，以及一块逐步展开的讲解板 | 单文件内的连线、分类、排序、填空和分步讲解 |
+| [HKUDS/DeepTutor](https://github.com/HKUDS/DeepTutor) | Apache-2.0 | 按未掌握点安排下一次练习 | `recommend_practice_path`：只返回第一道未掌握题的错因提示 |
+| [andrewalumkal/VisualLearning.Skill](https://github.com/andrewalumkal/VisualLearning.Skill) | MIT | 一步一步揭示的可视化讲解 | 教师自拟的 `visual_steps`，一次只显示当前步 |
+| [HarleyCoops/Math-To-Manim](https://github.com/HarleyCoops/Math-To-Manim) | MIT | 把过程拆成可看的顺序 | 不引入 Manim / Blender，只用课堂里能点开的步骤 |
+| [cn-vhql/StoryCraft](https://github.com/cn-vhql/StoryCraft) | MIT | 分页绘本加教师领读 | 规格里的 `story_pages`；样例故事为新写的《小纸船与风》 |
+| [pretzelai/openlingo](https://github.com/pretzelai/openlingo) | 见上游仓库 | 语言练习中的配对与填空 | 同一套连线、填空组件服务语言启蒙短句；不导入词典 |
+| [xingjunm/autoppt](https://github.com/xingjunm/autoppt) | 代码 MIT；示例课件教学内容 CC BY-NC-SA 4.0 | 一份 HTML 同时带上教师讲稿 | 教师面板放逐字稿和分钟教案；**不复制第 1 周示例内容** |
+
+明确没有并入的材料：
+
+- `tanghua-git/html-interactive-courseware`：GitHub 未识别协议，仓库没有 LICENSE 文件。只保留「连线、拖拽、排序、填空、单文件、点开即用」这一产品描述，代码是自己写的。
+- MathLens（CC BY-NC 4.0）、banana-slides 与 FreeLingo（AGPL-3.0）、Education Agent Skills（CC BY-SA 4.0）：不复制正文、代码或媒体。
+- 公开帖子里的销量、流水没有核验，不写入仓库。
+
+渲染公开样例：
+
+```bash
+PYTHONPATH=src python3 -m education_harness.cli render-interactive examples/interactive_paper_boat.json -o /tmp/paper-boat.html
+```

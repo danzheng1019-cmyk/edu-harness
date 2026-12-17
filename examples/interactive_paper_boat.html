@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>小纸船与风：先看再猜</title>
+<style>
+  :root {
+    --ink: #1c1917;
+    --muted: #57534e;
+    --paper: #f7f4ee;
+    --card: #fffdf8;
+    --line: #e7e5e4;
+    --accent: #0f766e;
+    --accent-ink: #ffffff;
+    --good: #166534;
+    --bad: #9f1239;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--paper);
+    font-family: "Source Han Sans SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.55;
+  }
+  main { max-width: 880px; margin: 0 auto; padding: 28px 20px 64px; }
+  header h1 { font-size: 32px; line-height: 1.25; margin: 8px 0; }
+  .eyebrow { margin: 0; color: var(--accent); font-size: 13px; letter-spacing: 0.04em; }
+  .meta, .note, footer p { color: var(--muted); }
+  button, .choice, .card {
+    font: inherit;
+    min-height: 44px;
+  }
+  button {
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 8px 14px;
+    cursor: pointer;
+  }
+  button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  button[aria-pressed="true"] { outline: 2px solid var(--accent); }
+  section {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 18px;
+    margin-top: 16px;
+  }
+  h2 { font-size: 20px; margin: 0 0 10px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .row .step-line { width: auto; flex: 1; margin: 0; }
+  .row [data-order-index] { width: auto; margin: 0; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .choice, .card, .step-line {
+    display: block;
+    width: 100%;
+    text-align: left;
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin: 6px 0;
+  }
+  [data-classify-card], [data-order-index] { touch-action: none; cursor: grab; user-select: none; }
+  article[data-state="ok"] { box-shadow: inset 4px 0 0 var(--good); }
+  article[data-state="bad"] { box-shadow: inset 4px 0 0 var(--bad); }
+  article + article { margin-top: 16px; padding-top: 8px; border-top: 1px dashed var(--line); }
+  input[type="text"] {
+    width: 100%;
+    font: inherit;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    margin-top: 8px;
+  }
+  footer { margin-top: 18px; font-size: 13px; }
+  @media (max-width: 720px) {
+    header h1 { font-size: 26px; }
+    .split { grid-template-columns: 1fr; }
+    main { padding: 18px 14px 48px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">问学 · EduHarness · 单文件互动课件</p>
+    <h1>小纸船与风：先看再猜</h1>
+    <p class="meta">小学低段 · 科学观察与语言启蒙</p>
+    <p class="note">双击即可打开，不需要服务器、账号或外网。这是课堂练习，不是正式考核。</p>
+    <button type="button" id="teacher-toggle" data-action="teacher-toggle" aria-expanded="false">教师逐字稿与教案</button>
+  </header>
+  <section id="teacher-panel" data-role="teacher-panel" hidden></section>
+  <section id="story" data-role="story" hidden></section>
+  <section id="steps" data-role="steps"></section>
+  <section id="stage" data-role="stage"></section>
+  <section id="result" data-role="result">
+    <h2>核对与下一练</h2>
+    <p data-role="score">先做完下面的互动，再核对。</p>
+    <p data-role="next-path"></p>
+    <button type="button" class="primary" data-action="check">核对并给出下一练</button>
+  </section>
+  <footer><p>来源 examples/interactive_paper_boat.json | sample-1.0.0 | P1</p></footer>
+</main>
+<noscript><p>请用浏览器打开本文件。互动需要 JavaScript，仍然不需要服务器。</p></noscript>
+<script>
+const LESSON = {"title": "小纸船与风：先看再猜", "grade_band": "小学低段", "subject": "科学观察与语言启蒙", "citation": "examples/interactive_paper_boat.json | sample-1.0.0 | P1", "visual_steps": ["先看：船动了没有", "再记：用一句话写下你看见的", "后分：这句是观察还是猜测", "最后核：换个方向再吹一次"], "story_pages": [{"narration_zh": "水洼边停着一只小纸船，它还没有动。", "line_target": "A paper boat sits still.", "read_aloud": "指着纸船，只问孩子看见了什么。"}, {"narration_zh": "小朋友轻轻吹气，纸船往前挪了一点。", "line_target": "A soft puff. The boat moves.", "read_aloud": "吹完先停住，让孩子自己说。"}, {"narration_zh": "孩子说：「我看见船动了。」他没说这是魔法。", "line_target": "I see the boat move.", "read_aloud": "带读这句英文，中文只用「看见」来解释。"}, {"narration_zh": "他写下这一句，还想明天换个方向再试。", "line_target": "Write it down and try again.", "read_aloud": "收束时约好下一次只改一个方向。"}], "interactions": [{"id": "m1", "type": "match", "prompt": "把左边的话连到右边：它是观察，还是猜测？", "skill_tag": "observe_vs_guess", "remediation": "请再挑一句只用眼睛能核对的话，先别解释原因。", "pairs": [{"left": "纸船往前挪了一点", "right": "观察"}, {"left": "一定是魔法在推船", "right": "猜测"}], "choices": ["猜测", "观察"]}, {"id": "c1", "type": "classify", "prompt": "把卡片放进观察或猜测。", "skill_tag": "observe_vs_guess", "remediation": "已经发生、可以再看一次的，放进观察。", "bins": ["观察", "猜测"], "cards": [{"text": "船明天一定会到对岸", "bin": "猜测"}, {"text": "我的纸船是白色的", "bin": "观察"}, {"text": "水面晃了一下", "bin": "观察"}]}, {"id": "o1", "type": "order", "prompt": "把做小纸船观察的步骤排成可执行的顺序。", "skill_tag": "procedure_order", "remediation": "先做能看见的动作，再写下结果。", "steps": ["折一只小纸船", "把纸船放在浅水边", "朝船轻轻吹一口气", "写下船有没有移动"], "display_steps": ["写下船有没有移动", "朝船轻轻吹一口气", "把纸船放在浅水边", "折一只小纸船"]}, {"id": "z1", "type": "cloze", "prompt": "补全这句话。", "skill_tag": "record_evidence", "remediation": "这个空要填眼睛已经看见的，不要填原因。", "stem": "船动了。我先记下____，再讨论原因。", "answers": ["看到的现象", "我看到的现象"]}], "transfer_prompt": "四项都对了。请换一个新现象，只用一句话写下你看见的，先不要解释原因。", "teacher": {"notice": "教师视图含逐字稿、分钟教案和练习答案。学生默认视图不展示这些内容。本页不写入掌握度；正式掌握度与正式考核仍走 EduHarness 状态机。", "beats": [{"page_no": 1, "speaker_notes": "打开单文件后先不讲原因。请学生只看纸船和水面。", "script": "请先安静看十秒，先不要解释原因。我们今天只练习把看见的说出来。观察，英文是 observation。"}, {"page_no": 2, "speaker_notes": "先让学生自己连线和分类，核对前不要念出搭配。", "script": "请先自己把句子连到观察或猜测，做完再一起核对。猜测的英文是 guess。"}, {"page_no": 3, "speaker_notes": "初始顺序是打乱的。学生排完再演示一遍。", "script": "请把四步排成你真的能做的顺序。先别看答案。"}, {"page_no": 4, "speaker_notes": "填空核对后，若全对就进入换一个现象的迁移。", "script": "请用一句话写下你看见的，这就是证据。证据的英文是 evidence。写完再想原因。"}], "activities": [{"title": "1. 安静看纸船", "minutes": 5, "observable_evidence": "学生能指出纸船此刻有没有动"}, {"title": "2. 连线并分类", "minutes": 5, "observable_evidence": "学生把句子放进观察或猜测"}, {"title": "3. 步骤排序", "minutes": 5, "observable_evidence": "学生把四步排成可执行顺序"}, {"title": "4. 填空与迁移", "minutes": 5, "observable_evidence": "学生写下看见的，并说出下一次改什么"}], "answer_key": ["连线 m1：纸船往前挪了一点 → 观察；一定是魔法在推船 → 猜测", "分类 c1：水面晃了一下 → 观察；船明天一定会到对岸 → 猜测；我的纸船是白色的 → 观察", "排序 o1：折一只小纸船 → 把纸船放在浅水边 → 朝船轻轻吹一口气 → 写下船有没有移动", "填空 z1：看到的现象 / 我看到的现象"]}};
+(function () {
+  const state = { step: 0, story: 0, teacherOpen: false, matchPick: {}, match: {}, classify: {}, order: {}, cloze: {}, checked: null, pointer: null };
+
+  function el(tag, attrs, text) {
+    const node = document.createElement(tag);
+    attrs = attrs || {};
+    Object.keys(attrs).forEach(function (key) {
+      if (key === "dataset") {
+        Object.keys(attrs.dataset).forEach(function (name) { node.dataset[name] = String(attrs.dataset[name]); });
+      } else if (key === "hidden") {
+        node.hidden = !!attrs.hidden;
+      } else {
+        node.setAttribute(key, String(attrs[key]));
+      }
+    });
+    if (text != null) node.textContent = text;
+    return node;
+  }
+
+  function normalize(value) {
+    return String(value || "").replace(/\s+/g, "").toLowerCase();
+  }
+
+  function scoreItem(item) {
+    if (item.type === "match") {
+      const links = state.match[item.id] || {};
+      return item.pairs.every(function (pair) { return links[pair.left] === pair.right; });
+    }
+    if (item.type === "classify") {
+      const assigned = state.classify[item.id] || {};
+      return item.cards.every(function (card, index) { return assigned[index] === card.bin; });
+    }
+    if (item.type === "order") {
+      const current = state.order[item.id] || [];
+      return current.length === item.steps.length && current.every(function (step, index) { return step === item.steps[index]; });
+    }
+    const typed = normalize(state.cloze[item.id] || "");
+    return item.answers.some(function (answer) { return normalize(answer) === typed && typed !== ""; });
+  }
+
+  function recommend(outcomes) {
+    for (let i = 0; i < LESSON.interactions.length; i += 1) {
+      const item = LESSON.interactions[i];
+      if (outcomes[item.id] !== true) {
+        return { transfer_ready: false, message: item.remediation, skill_tag: item.skill_tag, item_id: item.id };
+      }
+    }
+    return { transfer_ready: true, message: LESSON.transfer_prompt, skill_tag: "", item_id: "" };
+  }
+
+  function syncCloze() {
+    document.querySelectorAll("[data-cloze-input]").forEach(function (input) {
+      state.cloze[input.dataset.itemId] = input.value;
+    });
+  }
+
+  function paintStory() {
+    const section = document.getElementById("story");
+    const pages = LESSON.story_pages || [];
+    section.textContent = "";
+    if (!pages.length) {
+      section.hidden = true;
+      return;
+    }
+    section.hidden = false;
+    const page = pages[state.story];
+    section.appendChild(el("h2", null, "绘本 " + (state.story + 1) + " / " + pages.length));
+    section.appendChild(el("p", { "data-role": "story-zh" }, page.narration_zh));
+    if (page.line_target) section.appendChild(el("p", { "data-role": "story-target" }, page.line_target));
+    const row = el("div", { class: "row" });
+    row.appendChild(el("button", { type: "button", "data-action": "story-prev" }, "上一页"));
+    row.appendChild(el("button", { type: "button", "data-action": "story-next" }, "下一页"));
+    section.appendChild(row);
+  }
+
+  function paintSteps() {
+    const section = document.getElementById("steps");
+    const steps = LESSON.visual_steps || [];
+    section.textContent = "";
+    if (!steps.length) {
+      section.hidden = true;
+      return;
+    }
+    section.hidden = false;
+    section.appendChild(el("h2", null, "分步看 " + (state.step + 1) + " / " + steps.length));
+    section.appendChild(el("p", { "data-role": "visual-step" }, steps[state.step]));
+    const row = el("div", { class: "row" });
+    row.appendChild(el("button", { type: "button", "data-action": "step-prev" }, "上一步"));
+    row.appendChild(el("button", { type: "button", "data-action": "step-next" }, "下一步"));
+    section.appendChild(row);
+  }
+
+  function paintStage() {
+    syncCloze();
+    const stage = document.getElementById("stage");
+    stage.textContent = "";
+    stage.appendChild(el("h2", null, "互动练习"));
+    LESSON.interactions.forEach(function (item) {
+      const article = el("article", { "data-item-id": item.id });
+      if (state.checked) article.dataset.state = state.checked[item.id] ? "ok" : "bad";
+      article.appendChild(el("h3", null, item.prompt));
+      if (item.type === "match") paintMatch(article, item);
+      if (item.type === "classify") paintClassify(article, item);
+      if (item.type === "order") paintOrder(article, item);
+      if (item.type === "cloze") paintCloze(article, item);
+      stage.appendChild(article);
+    });
+  }
+
+  function paintMatch(article, item) {
+    const links = state.match[item.id] || {};
+    const picked = state.matchPick[item.id] || "";
+    const linkedCount = item.pairs.filter(function (pair) { return links[pair.left]; }).length;
+    const split = el("div", { class: "split" });
+    const left = el("div");
+    const right = el("div");
+    item.pairs.forEach(function (pair) {
+      const label = links[pair.left] ? pair.left + " → " + links[pair.left] : pair.left;
+      left.appendChild(el("button", {
+        type: "button",
+        class: "choice",
+        "data-action": "match-left",
+        "data-item-id": item.id,
+        "data-value": pair.left,
+        "aria-pressed": picked === pair.left ? "true" : "false"
+      }, label));
+    });
+    item.choices.forEach(function (choice) {
+      right.appendChild(el("button", {
+        type: "button",
+        class: "choice",
+        "data-action": "match-right",
+        "data-item-id": item.id,
+        "data-value": choice
+      }, choice));
+    });
+    split.appendChild(left);
+    split.appendChild(right);
+    article.appendChild(split);
+    const hint = linkedCount === item.pairs.length
+      ? "连线已完成，可以核对。"
+      : (picked ? "已选左侧，再点右侧完成连线。" : "先点左侧，再点右侧。");
+    article.appendChild(el("p", { class: "note", "data-role": "match-hint" }, hint));
+  }
+
+  function paintClassify(article, item) {
+    const assigned = state.classify[item.id] || {};
+    item.cards.forEach(function (card, index) {
+      const block = el("div", { class: "card", "data-classify-card": String(index), "data-item-id": item.id });
+      block.appendChild(el("p", null, card.text + (assigned[index] ? " · 已放入「" + assigned[index] + "」" : "")));
+      const row = el("div", { class: "row" });
+      item.bins.forEach(function (bin) {
+        row.appendChild(el("button", {
+          type: "button",
+          "data-action": "classify",
+          "data-item-id": item.id,
+          "data-index": String(index),
+          "data-bin": bin,
+          "aria-pressed": assigned[index] === bin ? "true" : "false"
+        }, "放入" + bin));
+      });
+      block.appendChild(row);
+      article.appendChild(block);
+    });
+    const zones = el("div", { class: "split" });
+    item.bins.forEach(function (bin) {
+      zones.appendChild(el("div", { class: "card", "data-drop-bin": bin, "data-item-id": item.id }, "拖到这里：" + bin));
+    });
+    article.appendChild(zones);
+  }
+
+  function paintOrder(article, item) {
+    const current = state.order[item.id] || item.display_steps.slice();
+    state.order[item.id] = current;
+    current.forEach(function (step, index) {
+      const row = el("div", { class: "row" });
+      row.appendChild(el("span", { class: "step-line" }, (index + 1) + ". " + step));
+      row.appendChild(el("button", { type: "button", "data-action": "order-up", "data-item-id": item.id, "data-index": String(index) }, "上移"));
+      row.appendChild(el("button", { type: "button", "data-action": "order-down", "data-item-id": item.id, "data-index": String(index) }, "下移"));
+      const handle = el("span", { class: "card", "data-order-index": String(index), "data-item-id": item.id }, "拖动");
+      row.appendChild(handle);
+      article.appendChild(row);
+    });
+  }
+
+  function paintCloze(article, item) {
+    article.appendChild(el("p", null, item.stem));
+    const input = el("input", { type: "text", "data-cloze-input": "1", "data-item-id": item.id, "aria-label": item.prompt });
+    input.value = state.cloze[item.id] || "";
+    article.appendChild(input);
+  }
+
+  function paintTeacher() {
+    const panel = document.getElementById("teacher-panel");
+    const toggle = document.getElementById("teacher-toggle");
+    toggle.setAttribute("aria-expanded", state.teacherOpen ? "true" : "false");
+    panel.textContent = "";
+    if (!state.teacherOpen) {
+      panel.hidden = true;
+      return;
+    }
+    panel.hidden = false;
+    const teacher = LESSON.teacher;
+    panel.appendChild(el("h2", null, "教师逐字稿与教案"));
+    panel.appendChild(el("p", null, teacher.notice));
+    teacher.activities.forEach(function (activity) {
+      panel.appendChild(el("p", { "data-role": "lesson-plan" }, activity.minutes + " 分钟 · " + activity.title + " · 证据：" + activity.observable_evidence));
+    });
+    teacher.beats.forEach(function (beat) {
+      panel.appendChild(el("h3", null, "第 " + beat.page_no + " 页逐字稿"));
+      panel.appendChild(el("p", { "data-role": "speaker-notes" }, beat.speaker_notes));
+      panel.appendChild(el("p", { "data-role": "script" }, beat.script));
+    });
+    (LESSON.story_pages || []).forEach(function (page, index) {
+      if (!page.read_aloud) return;
+      panel.appendChild(el("p", { "data-role": "read-aloud" }, "绘本第 " + (index + 1) + " 页领读：" + page.read_aloud));
+    });
+    teacher.answer_key.forEach(function (line) {
+      panel.appendChild(el("p", { "data-role": "answer-key" }, line));
+    });
+  }
+
+  function moveOrder(itemId, index, direction) {
+    const current = (state.order[itemId] || []).slice();
+    const target = index + direction;
+    if (target < 0 || target >= current.length) return;
+    const saved = current[index];
+    current[index] = current[target];
+    current[target] = saved;
+    state.order[itemId] = current;
+  }
+
+  function fromPoint(target) {
+    if (!target) return null;
+    return target.nodeType === 1 ? target : target.parentElement;
+  }
+
+  function onClick(event) {
+    const origin = fromPoint(event.target);
+    const button = origin && origin.closest("[data-action]");
+    if (!button) return;
+    const action = button.dataset.action;
+    const itemId = button.dataset.itemId;
+    if (action === "teacher-toggle") state.teacherOpen = !state.teacherOpen;
+    if (action === "story-prev") state.story = Math.max(0, state.story - 1);
+    if (action === "story-next") state.story = Math.min(LESSON.story_pages.length - 1, state.story + 1);
+    if (action === "step-prev") state.step = Math.max(0, state.step - 1);
+    if (action === "step-next") state.step = Math.min(LESSON.visual_steps.length - 1, state.step + 1);
+    if (action === "match-left") state.matchPick[itemId] = button.dataset.value;
+    if (action === "match-right") {
+      const left = state.matchPick[itemId];
+      if (left) {
+        state.match[itemId] = Object.assign({}, state.match[itemId], {});
+        state.match[itemId][left] = button.dataset.value;
+        state.matchPick[itemId] = "";
+      }
+    }
+    if (action === "classify") {
+      state.classify[itemId] = Object.assign({}, state.classify[itemId]);
+      state.classify[itemId][button.dataset.index] = button.dataset.bin;
+    }
+    if (action === "order-up") moveOrder(itemId, Number(button.dataset.index), -1);
+    if (action === "order-down") moveOrder(itemId, Number(button.dataset.index), 1);
+    if (action === "check") {
+      syncCloze();
+      const outcomes = {};
+      let correct = 0;
+      LESSON.interactions.forEach(function (item) {
+        outcomes[item.id] = scoreItem(item);
+        if (outcomes[item.id]) correct += 1;
+      });
+      state.checked = outcomes;
+      const path = recommend(outcomes);
+      document.querySelector("[data-role='score']").textContent = "做对 " + correct + " / " + LESSON.interactions.length + "。";
+      const next = document.querySelector("[data-role='next-path']");
+      next.textContent = path.message;
+      next.dataset.transferReady = path.transfer_ready ? "true" : "false";
+      next.dataset.skillTag = path.skill_tag || "";
+    }
+    paint();
+  }
+
+  function paint() {
+    paintStory();
+    paintSteps();
+    paintStage();
+    paintTeacher();
+  }
+
+  LESSON.interactions.forEach(function (item) {
+    if (item.type === "order") state.order[item.id] = item.display_steps.slice();
+  });
+  function applyDrop(payload, origin) {
+    if (!origin || !payload) return false;
+    if (payload.kind === "classify") {
+      const zone = origin.closest("[data-drop-bin]");
+      if (!zone || zone.dataset.itemId !== payload.itemId) return false;
+      state.classify[payload.itemId] = Object.assign({}, state.classify[payload.itemId]);
+      state.classify[payload.itemId][payload.index] = zone.dataset.dropBin;
+      return true;
+    }
+    const handle = origin.closest("[data-order-index]");
+    if (!handle || handle.dataset.itemId !== payload.itemId) return false;
+    const from = Number(payload.index);
+    const to = Number(handle.dataset.orderIndex);
+    if (from === to) return false;
+    const current = state.order[payload.itemId].slice();
+    const moved = current.splice(from, 1)[0];
+    current.splice(to, 0, moved);
+    state.order[payload.itemId] = current;
+    return true;
+  }
+
+  function onPointerDown(event) {
+    const origin = fromPoint(event.target);
+    if (!origin || origin.closest("button, input, a")) return;
+    const card = origin.closest("[data-classify-card], [data-order-index]");
+    if (!card) return;
+    event.preventDefault();
+    state.pointer = {
+      kind: card.hasAttribute("data-classify-card") ? "classify" : "order",
+      itemId: card.dataset.itemId,
+      index: card.dataset.classifyCard || card.dataset.orderIndex
+    };
+    if (card.setPointerCapture) card.setPointerCapture(event.pointerId);
+  }
+
+  function onPointerUp(event) {
+    if (!state.pointer) return;
+    const payload = state.pointer;
+    state.pointer = null;
+    const hit = document.elementFromPoint(event.clientX, event.clientY);
+    if (applyDrop(payload, fromPoint(hit))) paint();
+  }
+
+  document.body.addEventListener("click", onClick);
+  document.body.addEventListener("pointerdown", onPointerDown);
+  document.body.addEventListener("pointerup", onPointerUp);
+  paint();
+})();
+</script>
+</body>
+</html>
