@@ -1,0 +1,173 @@
+{
+  "lesson_id": "POEM-JINGYE-WINTER",
+  "title": "静夜思：停顿、意象与关键字",
+  "grade_band": "初中",
+  "subject": "语文古诗文",
+  "locale": "zh-CN",
+  "target_locale": "zh-CN",
+  "target_duration_minutes": 20,
+  "packs": [
+    "k12-subjects",
+    "courseware-authoring"
+  ],
+  "citation": {
+    "source_file": "examples/interactive_poem_jingye.json",
+    "version": "sample-0.6.0",
+    "page_no": 1
+  },
+  "objectives": [
+    "能按诗句顺序默写关键句。",
+    "能指出月光和家乡这两个意象。"
+  ],
+  "visual_steps": [
+    "先读出停顿",
+    "再对意象",
+    "最后默关键字"
+  ],
+  "interactions": [
+    {
+      "id": "m1",
+      "type": "match",
+      "skill_tag": "image_match",
+      "prompt": "把诗中的事物连到它在诗里的作用。",
+      "remediation": "先想这句诗让你看见了什么，再连。",
+      "pairs": [
+        {
+          "left": "月光",
+          "right": "夜里看见的亮"
+        },
+        {
+          "left": "低头",
+          "right": "想到远处的家"
+        }
+      ],
+      "choice_order": [
+        "想到远处的家",
+        "夜里看见的亮"
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "classify",
+      "skill_tag": "pause_or_image",
+      "prompt": "把卡片放进停顿或意象。",
+      "remediation": "能看见的景物放意象，换气的地方放停顿。",
+      "bins": [
+        "停顿",
+        "意象"
+      ],
+      "cards": [
+        {
+          "text": "床前 / 明月光",
+          "bin": "停顿"
+        },
+        {
+          "text": "霜",
+          "bin": "意象"
+        },
+        {
+          "text": "举头 / 望明月",
+          "bin": "停顿"
+        }
+      ],
+      "display_order": [
+        "霜",
+        "举头 / 望明月",
+        "床前 / 明月光"
+      ]
+    },
+    {
+      "id": "o1",
+      "type": "order",
+      "skill_tag": "line_order",
+      "prompt": "把四句排回诗的顺序。",
+      "remediation": "先看夜里看见什么，再看到动作变化。",
+      "steps": [
+        "床前明月光",
+        "疑是地上霜",
+        "举头望明月",
+        "低头思故乡"
+      ],
+      "display_steps": [
+        "低头思故乡",
+        "床前明月光",
+        "举头望明月",
+        "疑是地上霜"
+      ]
+    },
+    {
+      "id": "z1",
+      "type": "cloze",
+      "skill_tag": "keyword_dictation",
+      "prompt": "补全关键字。",
+      "remediation": "这个空是诗里表示还在猜测的那个字。",
+      "stem": "床前明月光，____是地上霜。",
+      "answers": [
+        "疑"
+      ]
+    }
+  ],
+  "activities": [
+    {
+      "title": "1. 读出停顿",
+      "minutes": 5,
+      "observable_evidence": "学生能在两处斜线处换气"
+    },
+    {
+      "title": "2. 意象连线",
+      "minutes": 5,
+      "observable_evidence": "学生把月光和低头连到作用"
+    },
+    {
+      "title": "3. 诗句排序",
+      "minutes": 5,
+      "observable_evidence": "学生排出四句顺序"
+    },
+    {
+      "title": "4. 关键字默写",
+      "minutes": 5,
+      "observable_evidence": "学生写出关键字"
+    }
+  ],
+  "beats": [
+    {
+      "page_no": 1,
+      "screen_text": "先读出停顿。",
+      "speaker_notes": "不要先翻译。",
+      "script": "请先按斜线停一下，把四句读顺。"
+    },
+    {
+      "page_no": 2,
+      "screen_text": "看见了什么。",
+      "speaker_notes": "让学生自己连。",
+      "script": "月光和低头，各自让你想到什么？"
+    },
+    {
+      "page_no": 3,
+      "screen_text": "排回顺序。",
+      "speaker_notes": "初始顺序是打乱的。",
+      "script": "请把四句排回你刚才读的顺序。"
+    },
+    {
+      "page_no": 4,
+      "screen_text": "默关键字。",
+      "speaker_notes": "核对前不要念出那个字。",
+      "script": "请默出表示怀疑的那个字。"
+    }
+  ],
+  "worksheet_tasks": [
+    "默写四句诗",
+    "圈出两个意象",
+    "写出一处停顿"
+  ],
+  "operations": {
+    "safety_checklist": [
+      "朗读时音量适中，不打扰邻座"
+    ],
+    "offline_fallback": [
+      "单文件 HTML 断网可开",
+      "打印页可单独打开"
+    ]
+  },
+  "transfer_prompt": "换一首短诗，先标停顿，再找出一个意象。"
+}

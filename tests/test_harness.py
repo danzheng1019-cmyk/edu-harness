@@ -242,7 +242,7 @@ class EducationHarnessTestSuite(unittest.TestCase):
     def test_07_portable_skills_spec_compliance(self) -> None:
         skills_root = HARNESS_ROOT / "skills"
         skill_dirs = sorted(p for p in skills_root.iterdir() if p.is_dir())
-        self.assertEqual(len(skill_dirs), 11)
+        self.assertEqual(len(skill_dirs), 14)
         for sd in skill_dirs:
             md = sd / "SKILL.md"
             self.assertTrue(md.exists(), f"Missing SKILL.md in {sd}")

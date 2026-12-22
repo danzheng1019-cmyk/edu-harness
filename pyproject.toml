@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "education-harness"
-version = "0.5.0"
+version = "0.6.0"
 description = "Portable, model-agnostic AI Education Harness: mastery control loop, MCP server, portable SKILL.md pack, and verifiable evaluation gates."
 readme = "README.md"
 license = {text = "Apache-2.0"}

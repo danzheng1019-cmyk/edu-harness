@@ -30,7 +30,7 @@ education_harness/
 ├── docs/                      # 本目录：完整蓝图、施工图、使用说明与评测治理文档
 ├── schemas/                   # 版本化控制面协议（protocol-v1.json）与可配置评分量规
 ├── src/education_harness/     # 核心引擎、三库存储、Actor 绑定 Facade、MCP/CLI、7 类原件导入、评测与审计
-├── skills/                    # 11 项符合 agentskills.io 标准的纯 Markdown 可移植 SKILL.md 技能包
+├── skills/                    # 14 项符合 agentskills.io 标准的纯 Markdown 可移植 SKILL.md 技能包
 ├── adapters/                  # Codex / WorkBuddy / 豆包工作 三端适配模板、安装脚本与零阻塞降级包
 ├── examples/                  # 100% 合成公开脱敏样例（供 CI 与首次体验，零私有 IP）
 ├── evals/                     # 可复现离线评测用例集（对齐质量门槛 QG-1～QG-9）

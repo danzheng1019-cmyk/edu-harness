@@ -1,0 +1,24 @@
+{
+  "lesson_id": "LIVE-CONVEX-LENS-WRONG",
+  "reviewer": "edu-courseware-reviewer",
+  "read_only": true,
+  "max_findings": 5,
+  "findings": [
+    {
+      "location": "conclusion.points[0]",
+      "issue": "把物距等于焦距写成倒立放大实像，会教错。",
+      "evidence": "结论要点写着：物距等于焦距时成倒立放大实像。",
+      "fix": "改成：物距等于焦距时折射光近似平行，光屏上收不到清晰的像。",
+      "severity": "high"
+    },
+    {
+      "location": "conclusion.points[1]",
+      "issue": "声称物距越小像一定越大并且总能呈在光屏上，忽略虚像不能用光屏承接。",
+      "evidence": "结论要点写着：物距越小像一定越大并且总能呈在光屏上。",
+      "fix": "区分实像与虚像，并保留物距等于焦距时的例外。",
+      "severity": "high"
+    }
+  ],
+  "human_signoff_required": true,
+  "auto_signed": false
+}

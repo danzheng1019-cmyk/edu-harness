@@ -100,4 +100,16 @@ v0.5 在 `interactive.py` 自行实现单文件 HTML 课件，并把它交回 `c
 
 ```bash
 PYTHONPATH=src python3 -m education_harness.cli render-interactive examples/interactive_paper_boat.json -o /tmp/paper-boat.html
+
+---
+
+## 五、v0.6 工作台、活页质检与交付包：只吸收结构，不并入受限材料（2026-12-22）
+
+v0.6 继续只吸收交互结构和质检流程。班主任工作台按其非商业许可排除源码与素材；LiveBook 按 CC BY-NC-SA 4.0 排除源码、插画和教材原文。本仓库的工作台、活页、质检和交付包均为原创实现。样例学生姓名全部虚构。
+
+| 公开来源 | 许可 | 吸收的能力 | 本仓库的做法 |
+|---|---|---|---|
+| 班主任工作台公开产品说明 | 非商业许可 | 单文件教务工作台、本地备份、进退步、大屏放映 | `render-class-workbench`，原创界面与虚构样例 |
+| LiveBook 公开产品说明 | CC BY-NC-SA 4.0 | 预测—实验—结论、机器质检加独立审稿 | 活页组件、`qa-courseware`、只读审稿技能 |
+| 音频伴学与交付包公开说明 | 帖子描述，无并入源码 | 精讲对谈、留白抽背、纯白打印页 | `build-delivery-pack`，默认只写 TTS 清单 |
 ```
