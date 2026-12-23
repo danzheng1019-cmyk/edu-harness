@@ -12,8 +12,11 @@ from .db import HarnessDB
 from .engine import EducationHarnessEngine
 from .evals import render_eval_markdown_report, run_benchmark_eval
 from .ingest import ingest_json_curriculum
+from .courseware_qa import qa_courseware_file, run_selftest, write_qa_report
+from .delivery import build_delivery_pack
 from .interactive import render_interactive_file
 from .questioning import DEFAULT_MIN_VALID_TURNS, audit_dialogue_file
+from .workbench import render_workbench_file
 from .api import TraineeAPI
 from .mcp_server import serve
 
@@ -73,6 +76,28 @@ def main(argv: list[str] | None = None) -> int:
     p_html.add_argument("spec", help="Path to a teacher-authored lesson spec JSON")
     p_html.add_argument("-o", "--output", required=True, help="Output HTML path; keep private courseware outside the repo")
     p_html.add_argument("--allow-audit-fail", action="store_true", help="Write HTML even when the six-artifact audit fails")
+    p_html.add_argument("--allow-qa-fail", action="store_true", help="Write HTML even when machine QA reports errors")
+    p_html.add_argument("--profile", choices=("practice", "live-sheet"), default=None, help="Optional profile override; live-sheet uses predict-lab-conclusion")
+
+    p_wb = sub.add_parser("render-class-workbench", help="Render one offline class score workbench HTML file")
+    p_wb.add_argument("spec", help="Path to a fictional class workbench spec JSON")
+    p_wb.add_argument("-o", "--output", required=True, help="Output HTML path; keep private class data outside the repo")
+    p_wb.add_argument("--anonymize", action="store_true", help="Show student numbers instead of names by default")
+    p_wb.add_argument("--allow-audit-fail", action="store_true", help="Write HTML even when spec validation fails")
+
+    p_qa = sub.add_parser("qa-courseware", help="Run offline machine QA on a rendered courseware HTML file")
+    p_qa.add_argument("html", nargs="?", help="Path to a rendered HTML file")
+    p_qa.add_argument("--spec", default=None, help="Optional lesson spec JSON")
+    p_qa.add_argument("-o", "--output", default=None, help="Optional QA report JSON path")
+    p_qa.add_argument("--screenshots", default=None, help="Optional screenshot directory when a browser is available")
+    p_qa.add_argument("--selftest", action="store_true", help="Run QA against a deliberately broken sample")
+    p_qa.add_argument("--skip-browser", action="store_true", help="Skip optional browser checks")
+
+    p_pack = sub.add_parser("build-delivery-pack", help="Assemble an offline multimodal lesson delivery directory")
+    p_pack.add_argument("spec", help="Path to a delivery pack spec JSON")
+    p_pack.add_argument("-o", "--output", required=True, help="Output directory outside the repo")
+    p_pack.add_argument("--tts", choices=("none", "manifest", "edge"), default="manifest")
+    p_pack.add_argument("--allow-audit-fail", action="store_true")
 
     args = parser.parse_args(argv)
 
@@ -102,7 +127,72 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "render-interactive":
         try:
-            res = render_interactive_file(args.spec, args.output, allow_audit_fail=args.allow_audit_fail)
+            if args.profile:
+                spec_obj = json.loads(Path(args.spec).read_text(encoding="utf-8"))
+                spec_obj["profile"] = args.profile
+                tmp_spec = Path(args.output).with_suffix(".spec.json")
+                tmp_spec.parent.mkdir(parents=True, exist_ok=True)
+                tmp_spec.write_text(json.dumps(spec_obj, ensure_ascii=False, indent=2), encoding="utf-8")
+                spec_path = tmp_spec
+            else:
+                spec_path = args.spec
+            res = render_interactive_file(
+                spec_path,
+                args.output,
+                allow_audit_fail=args.allow_audit_fail,
+                allow_qa_fail=args.allow_qa_fail,
+            )
+        except (OSError, ValueError, json.JSONDecodeError) as exc:
+            print(json.dumps({"ok": False, "error": str(exc)}, ensure_ascii=False), file=sys.stderr)
+            return 1
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+        return 0 if res["ok"] else 1
+
+    if args.command == "render-class-workbench":
+        try:
+            res = render_workbench_file(
+                args.spec,
+                args.output,
+                anonymize=args.anonymize,
+                allow_audit_fail=args.allow_audit_fail,
+            )
+        except (OSError, ValueError, json.JSONDecodeError) as exc:
+            print(json.dumps({"ok": False, "error": str(exc)}, ensure_ascii=False), file=sys.stderr)
+            return 1
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+        return 0 if res["ok"] else 1
+
+    if args.command == "qa-courseware":
+        try:
+            if args.selftest:
+                res = run_selftest()
+            else:
+                if not args.html:
+                    raise ValueError("qa-courseware 需要 HTML 路径，或改用 --selftest。")
+                res = qa_courseware_file(
+                    args.html,
+                    spec_path=args.spec,
+                    screenshots_dir=args.screenshots,
+                    run_browser=not args.skip_browser,
+                )
+            if args.output:
+                write_qa_report(res, args.output)
+                res = dict(res)
+                res["output"] = args.output
+        except (OSError, ValueError, json.JSONDecodeError) as exc:
+            print(json.dumps({"ok": False, "error": str(exc)}, ensure_ascii=False), file=sys.stderr)
+            return 1
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+        return 0 if res.get("ok") else 1
+
+    if args.command == "build-delivery-pack":
+        try:
+            res = build_delivery_pack(
+                args.spec,
+                args.output,
+                tts=args.tts,
+                allow_audit_fail=args.allow_audit_fail,
+            )
         except (OSError, ValueError, json.JSONDecodeError) as exc:
             print(json.dumps({"ok": False, "error": str(exc)}, ensure_ascii=False), file=sys.stderr)
             return 1

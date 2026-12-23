@@ -1,0 +1,179 @@
+{
+  "lesson_id": "LIVE-CONVEX-LENS-WRONG",
+  "title": "凸透镜成像（故意写错结论的损坏样例）",
+  "grade_band": "初中",
+  "subject": "物理",
+  "locale": "zh-CN",
+  "target_locale": "zh-CN",
+  "target_duration_minutes": 20,
+  "packs": [
+    "k12-subjects",
+    "science-pbl",
+    "courseware-authoring"
+  ],
+  "profile": "live-sheet",
+  "citation": {
+    "source_file": "examples/live_convex_lens_wrong.json",
+    "version": "sample-0.6.0",
+    "page_no": 8
+  },
+  "objectives": [
+    "能先预测再动手核对。",
+    "能按本轮实际操作写下观察。"
+  ],
+  "visual_steps": [
+    "先预测，可跳过",
+    "只改一个条件",
+    "记下看见的变化",
+    "对照结论要点"
+  ],
+  "activities": [
+    {
+      "title": "1. 预测",
+      "minutes": 4,
+      "observable_evidence": "学生选出或跳过预测"
+    },
+    {
+      "title": "2. 动手",
+      "minutes": 8,
+      "observable_evidence": "学生改变一个条件并看到反馈"
+    },
+    {
+      "title": "3. 记录",
+      "minutes": 5,
+      "observable_evidence": "学生按实际结果填写观察表"
+    },
+    {
+      "title": "4. 结论与迁移",
+      "minutes": 3,
+      "observable_evidence": "学生用自己的话复述要点"
+    }
+  ],
+  "beats": [
+    {
+      "page_no": 1,
+      "screen_text": "先猜，也可以跳过。",
+      "speaker_notes": "预测不计分。",
+      "script": "你可以先猜，也可以直接动手。猜错了也不要紧。"
+    },
+    {
+      "page_no": 2,
+      "screen_text": "只改一个条件。",
+      "speaker_notes": "每次操作后读反馈句。",
+      "script": "请只改一个条件，看图或示意怎样变。"
+    },
+    {
+      "page_no": 3,
+      "screen_text": "写下你看见的。",
+      "speaker_notes": "记录按本轮实际状态。",
+      "script": "请按你刚才实际做到的位置来写，不要抄结论。"
+    }
+  ],
+  "worksheet_tasks": [
+    "写下你改了哪个条件",
+    "写下你看见的变化"
+  ],
+  "operations": {
+    "safety_checklist": [
+      "本页只在屏幕上操作，不需要实验器材"
+    ],
+    "offline_fallback": [
+      "单文件 HTML，断网可打开",
+      "不需要账号或外网字体"
+    ]
+  },
+  "transfer_prompt": "换一组新的条件，先预测再动手核对。",
+  "lab": {
+    "kind": "convex-lens",
+    "focal": 10,
+    "initial": {
+      "u": 30
+    }
+  },
+  "conclusion": {
+    "points": [
+      "物距等于焦距时成倒立放大实像。",
+      "物距越小像一定越大并且总能呈在光屏上。"
+    ],
+    "value_labels": [
+      "示意",
+      "理论",
+      "约"
+    ],
+    "citation": {
+      "source_file": "examples/live_convex_lens_wrong.json",
+      "version": "sample-0.6.0",
+      "page_no": 8
+    }
+  },
+  "interactions": [
+    {
+      "id": "p1",
+      "type": "predict",
+      "skill_tag": "observe_vs_guess",
+      "prompt": "物体放在二倍焦距以外，光屏上的像更可能是？",
+      "options": [
+        "倒立缩小",
+        "正立放大",
+        "没有变化"
+      ],
+      "hint": "可以先猜，也可以跳过。这里不计分。",
+      "scored": false,
+      "remediation": "预测不计分。"
+    },
+    {
+      "id": "d1",
+      "type": "drag-to-target",
+      "skill_tag": "vary_object_distance",
+      "prompt": "把物体拖到新的物距位置。",
+      "remediation": "没放到位就松手，物体会回到原处。",
+      "object_label": "蜡烛",
+      "targets": [
+        {
+          "id": "far",
+          "label": "二倍焦距以外"
+        },
+        {
+          "id": "near",
+          "label": "一倍焦距以内"
+        }
+      ],
+      "snap_back_ms": 420
+    },
+    {
+      "id": "s1",
+      "type": "param-slider",
+      "skill_tag": "vary_one_condition",
+      "prompt": "拖动物距滑杆，观察像的位置和性质。",
+      "remediation": "请把物距分别放到大于、等于、小于焦距处再记录。",
+      "params": [
+        {
+          "id": "u",
+          "label": "物距 u（cm）",
+          "min": 4,
+          "max": 36,
+          "step": 0.5,
+          "value": 30
+        }
+      ],
+      "model": "convex-lens"
+    },
+    {
+      "id": "o1",
+      "type": "observe-record",
+      "skill_tag": "record_evidence",
+      "prompt": "按本轮实际物距填写像的性质。",
+      "remediation": "请写下当前物距，以及你看见的像是正立还是倒立。",
+      "fields": [
+        {
+          "id": "u",
+          "label": "当前物距"
+        },
+        {
+          "id": "image",
+          "label": "像的性质"
+        }
+      ]
+    }
+  ]
+}

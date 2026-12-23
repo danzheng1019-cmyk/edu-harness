@@ -30,6 +30,9 @@ python3 -m education_harness.cli audit-public
 
 # 5. 渲染公开合成样例为单文件互动课件（输出可改到任意路径；本校课件不要写回仓库）
 python3 -m education_harness.cli render-interactive examples/interactive_paper_boat.json -o /tmp/paper-boat.html
+python3 -m education_harness.cli render-class-workbench examples/workbench_grade8_final.json -o /tmp/workbench.html
+python3 -m education_harness.cli qa-courseware /tmp/paper-boat.html --spec examples/interactive_paper_boat.json --skip-browser
+python3 -m education_harness.cli build-delivery-pack examples/delivery_poem_winter.json -o /tmp/delivery-pack/
 ```
 
 如需启用官方 MCP `stdio` 传输（供 Codex / WorkBuddy 连接），在独立虚拟环境中安装可选依赖：

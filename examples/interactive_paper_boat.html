@@ -76,10 +76,22 @@
     margin-top: 8px;
   }
   footer { margin-top: 18px; font-size: 13px; }
+  #teacher-toggle[hidden] { display: none !important; }
+  .lab-board { width: 100%; max-width: 640px; height: auto; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+  .feedback { min-height: 3.2em; }
+  .stepbar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .stepbar span { border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; }
+  .stepbar span[data-current="true"] { outline: 2px solid var(--accent); }
+  input[type="range"] { width: 100%; }
   @media (max-width: 720px) {
     header h1 { font-size: 26px; }
     .split { grid-template-columns: 1fr; }
     main { padding: 18px 14px 48px; }
+  }
+  @media print {
+    #teacher-toggle, #teacher-panel, button, .no-print { display: none !important; }
+    body { background: #fff; color: #000; }
+    section { break-inside: avoid; box-shadow: none; }
   }
 </style>
 </head>
@@ -90,25 +102,39 @@
     <h1>小纸船与风：先看再猜</h1>
     <p class="meta">小学低段 · 科学观察与语言启蒙</p>
     <p class="note">双击即可打开，不需要服务器、账号或外网。这是课堂练习，不是正式考核。</p>
-    <button type="button" id="teacher-toggle" data-action="teacher-toggle" aria-expanded="false">教师逐字稿与教案</button>
+    <button type="button" id="teacher-toggle" data-action="teacher-toggle" aria-expanded="false" hidden tabindex="-1">教师逐字稿与教案</button>
   </header>
   <section id="teacher-panel" data-role="teacher-panel" hidden></section>
   <section id="story" data-role="story" hidden></section>
   <section id="steps" data-role="steps"></section>
+  <section id="live-lab" data-role="live-lab" hidden></section>
   <section id="stage" data-role="stage"></section>
+  <section id="conclusion" data-role="conclusion" hidden></section>
   <section id="result" data-role="result">
     <h2>核对与下一练</h2>
     <p data-role="score">先做完下面的互动，再核对。</p>
     <p data-role="next-path"></p>
-    <button type="button" class="primary" data-action="check">核对并给出下一练</button>
+    <div class="row">
+      <button type="button" class="primary" data-action="check">核对并给出下一练</button>
+      <button type="button" data-action="reset-lesson">全部重来</button>
+    </div>
   </section>
-  <footer><p>来源 examples/interactive_paper_boat.json | sample-1.0.0 | P1</p></footer>
+  <footer><p id="cite-line">来源 examples/interactive_paper_boat.json | sample-1.0.0 | P1</p></footer>
 </main>
 <noscript><p>请用浏览器打开本文件。互动需要 JavaScript，仍然不需要服务器。</p></noscript>
 <script>
-const LESSON = {"title": "小纸船与风：先看再猜", "grade_band": "小学低段", "subject": "科学观察与语言启蒙", "citation": "examples/interactive_paper_boat.json | sample-1.0.0 | P1", "visual_steps": ["先看：船动了没有", "再记：用一句话写下你看见的", "后分：这句是观察还是猜测", "最后核：换个方向再吹一次"], "story_pages": [{"narration_zh": "水洼边停着一只小纸船，它还没有动。", "line_target": "A paper boat sits still.", "read_aloud": "指着纸船，只问孩子看见了什么。"}, {"narration_zh": "小朋友轻轻吹气，纸船往前挪了一点。", "line_target": "A soft puff. The boat moves.", "read_aloud": "吹完先停住，让孩子自己说。"}, {"narration_zh": "孩子说：「我看见船动了。」他没说这是魔法。", "line_target": "I see the boat move.", "read_aloud": "带读这句英文，中文只用「看见」来解释。"}, {"narration_zh": "他写下这一句，还想明天换个方向再试。", "line_target": "Write it down and try again.", "read_aloud": "收束时约好下一次只改一个方向。"}], "interactions": [{"id": "m1", "type": "match", "prompt": "把左边的话连到右边：它是观察，还是猜测？", "skill_tag": "observe_vs_guess", "remediation": "请再挑一句只用眼睛能核对的话，先别解释原因。", "pairs": [{"left": "纸船往前挪了一点", "right": "观察"}, {"left": "一定是魔法在推船", "right": "猜测"}], "choices": ["猜测", "观察"]}, {"id": "c1", "type": "classify", "prompt": "把卡片放进观察或猜测。", "skill_tag": "observe_vs_guess", "remediation": "已经发生、可以再看一次的，放进观察。", "bins": ["观察", "猜测"], "cards": [{"text": "船明天一定会到对岸", "bin": "猜测"}, {"text": "我的纸船是白色的", "bin": "观察"}, {"text": "水面晃了一下", "bin": "观察"}]}, {"id": "o1", "type": "order", "prompt": "把做小纸船观察的步骤排成可执行的顺序。", "skill_tag": "procedure_order", "remediation": "先做能看见的动作，再写下结果。", "steps": ["折一只小纸船", "把纸船放在浅水边", "朝船轻轻吹一口气", "写下船有没有移动"], "display_steps": ["写下船有没有移动", "朝船轻轻吹一口气", "把纸船放在浅水边", "折一只小纸船"]}, {"id": "z1", "type": "cloze", "prompt": "补全这句话。", "skill_tag": "record_evidence", "remediation": "这个空要填眼睛已经看见的，不要填原因。", "stem": "船动了。我先记下____，再讨论原因。", "answers": ["看到的现象", "我看到的现象"]}], "transfer_prompt": "四项都对了。请换一个新现象，只用一句话写下你看见的，先不要解释原因。", "teacher": {"notice": "教师视图含逐字稿、分钟教案和练习答案。学生默认视图不展示这些内容。本页不写入掌握度；正式掌握度与正式考核仍走 EduHarness 状态机。", "beats": [{"page_no": 1, "speaker_notes": "打开单文件后先不讲原因。请学生只看纸船和水面。", "script": "请先安静看十秒，先不要解释原因。我们今天只练习把看见的说出来。观察，英文是 observation。"}, {"page_no": 2, "speaker_notes": "先让学生自己连线和分类，核对前不要念出搭配。", "script": "请先自己把句子连到观察或猜测，做完再一起核对。猜测的英文是 guess。"}, {"page_no": 3, "speaker_notes": "初始顺序是打乱的。学生排完再演示一遍。", "script": "请把四步排成你真的能做的顺序。先别看答案。"}, {"page_no": 4, "speaker_notes": "填空核对后，若全对就进入换一个现象的迁移。", "script": "请用一句话写下你看见的，这就是证据。证据的英文是 evidence。写完再想原因。"}], "activities": [{"title": "1. 安静看纸船", "minutes": 5, "observable_evidence": "学生能指出纸船此刻有没有动"}, {"title": "2. 连线并分类", "minutes": 5, "observable_evidence": "学生把句子放进观察或猜测"}, {"title": "3. 步骤排序", "minutes": 5, "observable_evidence": "学生把四步排成可执行顺序"}, {"title": "4. 填空与迁移", "minutes": 5, "observable_evidence": "学生写下看见的，并说出下一次改什么"}], "answer_key": ["连线 m1：纸船往前挪了一点 → 观察；一定是魔法在推船 → 猜测", "分类 c1：水面晃了一下 → 观察；船明天一定会到对岸 → 猜测；我的纸船是白色的 → 观察", "排序 o1：折一只小纸船 → 把纸船放在浅水边 → 朝船轻轻吹一口气 → 写下船有没有移动", "填空 z1：看到的现象 / 我看到的现象"]}};
+const LESSON = {"title": "小纸船与风：先看再猜", "grade_band": "小学低段", "subject": "科学观察与语言启蒙", "profile": "practice", "citation": "examples/interactive_paper_boat.json | sample-1.0.0 | P1", "visual_steps": ["先看：船动了没有", "再记：用一句话写下你看见的", "后分：这句是观察还是猜测", "最后核：换个方向再吹一次"], "story_pages": [{"narration_zh": "水洼边停着一只小纸船，它还没有动。", "line_target": "A paper boat sits still.", "read_aloud": "指着纸船，只问孩子看见了什么。"}, {"narration_zh": "小朋友轻轻吹气，纸船往前挪了一点。", "line_target": "A soft puff. The boat moves.", "read_aloud": "吹完先停住，让孩子自己说。"}, {"narration_zh": "孩子说：「我看见船动了。」他没说这是魔法。", "line_target": "I see the boat move.", "read_aloud": "带读这句英文，中文只用「看见」来解释。"}, {"narration_zh": "他写下这一句，还想明天换个方向再试。", "line_target": "Write it down and try again.", "read_aloud": "收束时约好下一次只改一个方向。"}], "interactions": [{"id": "m1", "type": "match", "prompt": "把左边的话连到右边：它是观察，还是猜测？", "skill_tag": "observe_vs_guess", "remediation": "请再挑一句只用眼睛能核对的话，先别解释原因。", "pairs": [{"left": "纸船往前挪了一点", "right": "观察"}, {"left": "一定是魔法在推船", "right": "猜测"}], "choices": ["猜测", "观察"]}, {"id": "c1", "type": "classify", "prompt": "把卡片放进观察或猜测。", "skill_tag": "observe_vs_guess", "remediation": "已经发生、可以再看一次的，放进观察。", "bins": ["观察", "猜测"], "cards": [{"text": "船明天一定会到对岸", "bin": "猜测"}, {"text": "我的纸船是白色的", "bin": "观察"}, {"text": "水面晃了一下", "bin": "观察"}]}, {"id": "o1", "type": "order", "prompt": "把做小纸船观察的步骤排成可执行的顺序。", "skill_tag": "procedure_order", "remediation": "先做能看见的动作，再写下结果。", "steps": ["折一只小纸船", "把纸船放在浅水边", "朝船轻轻吹一口气", "写下船有没有移动"], "display_steps": ["写下船有没有移动", "朝船轻轻吹一口气", "把纸船放在浅水边", "折一只小纸船"]}, {"id": "z1", "type": "cloze", "prompt": "补全这句话。", "skill_tag": "record_evidence", "remediation": "这个空要填眼睛已经看见的，不要填原因。", "stem": "船动了。我先记下____，再讨论原因。", "answers": ["看到的现象", "我看到的现象"]}], "lab": {}, "conclusion": {"points": [], "value_labels": [], "citation": "examples/interactive_paper_boat.json | sample-1.0.0 | P1"}, "transfer_prompt": "四项都对了。请换一个新现象，只用一句话写下你看见的，先不要解释原因。", "teacher": {"notice": "教师视图含逐字稿、分钟教案和练习答案。学生默认视图不展示这些内容。本页不写入掌握度；正式掌握度与正式考核仍走 EduHarness 状态机。", "beats": [{"page_no": 1, "speaker_notes": "打开单文件后先不讲原因。请学生只看纸船和水面。", "script": "请先安静看十秒，先不要解释原因。我们今天只练习把看见的说出来。观察，英文是 observation。"}, {"page_no": 2, "speaker_notes": "先让学生自己连线和分类，核对前不要念出搭配。", "script": "请先自己把句子连到观察或猜测，做完再一起核对。猜测的英文是 guess。"}, {"page_no": 3, "speaker_notes": "初始顺序是打乱的。学生排完再演示一遍。", "script": "请把四步排成你真的能做的顺序。先别看答案。"}, {"page_no": 4, "speaker_notes": "填空核对后，若全对就进入换一个现象的迁移。", "script": "请用一句话写下你看见的，这就是证据。证据的英文是 evidence。写完再想原因。"}], "activities": [{"title": "1. 安静看纸船", "minutes": 5, "observable_evidence": "学生能指出纸船此刻有没有动"}, {"title": "2. 连线并分类", "minutes": 5, "observable_evidence": "学生把句子放进观察或猜测"}, {"title": "3. 步骤排序", "minutes": 5, "observable_evidence": "学生把四步排成可执行顺序"}, {"title": "4. 填空与迁移", "minutes": 5, "observable_evidence": "学生写下看见的，并说出下一次改什么"}], "answer_key": ["连线 m1：纸船往前挪了一点 → 观察；一定是魔法在推船 → 猜测", "分类 c1：水面晃了一下 → 观察；船明天一定会到对岸 → 猜测；我的纸船是白色的 → 观察", "排序 o1：折一只小纸船 → 把纸船放在浅水边 → 朝船轻轻吹一口气 → 写下船有没有移动", "填空 z1：看到的现象 / 我看到的现象"]}};
 (function () {
-  const state = { step: 0, story: 0, teacherOpen: false, matchPick: {}, match: {}, classify: {}, order: {}, cloze: {}, checked: null, pointer: null };
+  const state = { step: 0, story: 0, teacherMode: false, teacherOpen: false, matchPick: {}, match: {}, classify: {}, order: {}, cloze: {}, predict: {}, slider: {}, drag: {}, observe: {}, liveStep: 0, labReady: false, checked: null, pointer: null, feedback: "" };
+
+  function teacherRequested() {
+    try {
+      const params = new URLSearchParams(location.search || "");
+      return params.get("teacher") === "1" || location.hash === "#teacher";
+    } catch (err) {
+      return location.hash === "#teacher";
+    }
+  }
 
   function el(tag, attrs, text) {
     const node = document.createElement(tag);
@@ -143,6 +169,14 @@ const LESSON = {"title": "小纸船与风：先看再猜", "grade_band": "小学
       const current = state.order[item.id] || [];
       return current.length === item.steps.length && current.every(function (step, index) { return step === item.steps[index]; });
     }
+    if (item.type === "predict") return true;
+    if (item.type === "param-slider") return !!state.labReady;
+    if (item.type === "drag-to-target") return !!(state.drag[item.id] && state.drag[item.id].placed);
+    if (item.type === "observe-record") {
+      const rec = state.observe[item.id] || {};
+      return (item.fields || []).every(function (field) { return String(rec[field.id] || "").trim() !== ""; });
+    }
+    if (item.type === "step-bar") return state.liveStep >= ((item.steps || []).length - 1);
     const typed = normalize(state.cloze[item.id] || "");
     return item.answers.some(function (answer) { return normalize(answer) === typed && typed !== ""; });
   }
@@ -150,6 +184,7 @@ const LESSON = {"title": "小纸船与风：先看再猜", "grade_band": "小学
   function recommend(outcomes) {
     for (let i = 0; i < LESSON.interactions.length; i += 1) {
       const item = LESSON.interactions[i];
+      if (item.type === "predict") continue;
       if (outcomes[item.id] !== true) {
         return { transfer_ready: false, message: item.remediation, skill_tag: item.skill_tag, item_id: item.id };
       }
@@ -212,7 +247,221 @@ const LESSON = {"title": "小纸船与风：先看再猜", "grade_band": "小学
       if (item.type === "classify") paintClassify(article, item);
       if (item.type === "order") paintOrder(article, item);
       if (item.type === "cloze") paintCloze(article, item);
+      if (item.type === "predict") paintPredict(article, item);
+      if (item.type === "param-slider") paintSlider(article, item);
+      if (item.type === "drag-to-target") paintDrag(article, item);
+      if (item.type === "observe-record") paintObserve(article, item);
+      if (item.type === "step-bar") paintStepBar(article, item);
       stage.appendChild(article);
+    });
+  }
+
+  function labKind() {
+    return (LESSON.lab && LESSON.lab.kind) || "";
+  }
+
+  function currentParams() {
+    const lab = LESSON.lab || {};
+    const defaults = lab.initial || {};
+    return Object.assign({}, defaults, state.slider);
+  }
+
+  function linearY(k, b, x) { return k * x + b; }
+
+  function lensImage(u, f) {
+    if (Math.abs(u - f) < 0.05) return { kind: "none", v: null, mag: null, text: "物距等于焦距，折射光近似平行，光屏上收不到清晰的像。" };
+    const v = (u * f) / (u - f);
+    const mag = Math.abs(v / u);
+    let text = "";
+    if (u > 2 * f) text = "倒立、缩小的实像";
+    else if (Math.abs(u - 2 * f) < 0.05) text = "倒立、等大的实像";
+    else if (u > f) text = "倒立、放大的实像";
+    else text = "正立、放大的虚像";
+    return { kind: v > 0 ? "real" : "virtual", v: v, mag: mag, text: text };
+  }
+
+  function paintLiveLab() {
+    const section = document.getElementById("live-lab");
+    if (LESSON.profile !== "live-sheet") {
+      section.hidden = true;
+      return;
+    }
+    section.hidden = false;
+    section.textContent = "";
+    section.appendChild(el("h2", null, "动手看变化"));
+    const svgNS = "http:" + "//www.w3.org/2000/svg";
+    const svg = document.createElementNS(svgNS, "svg");
+    svg.setAttribute("viewBox", "0 0 640 320");
+    svg.setAttribute("class", "lab-board");
+    svg.setAttribute("data-role", "lab-svg");
+    const p = currentParams();
+    if (labKind() === "linear-function") {
+      const k = Number(p.k == null ? 1 : p.k);
+      const b = Number(p.b == null ? 0 : p.b);
+      svg.innerHTML = '<line x1="40" y1="160" x2="600" y2="160" stroke="#a8a29e"/><line x1="320" y1="20" x2="320" y2="300" stroke="#a8a29e"/>';
+      const x1 = -6, x2 = 6;
+      const y1 = linearY(k, b, x1), y2 = linearY(k, b, x2);
+      const sx = function (x) { return 320 + x * 40; };
+      const sy = function (y) { return Math.max(24, Math.min(296, 160 - y * 20)); };
+      const line = document.createElementNS(svgNS, "line");
+      line.setAttribute("x1", String(sx(x1)));
+      line.setAttribute("y1", String(sy(y1)));
+      line.setAttribute("x2", String(sx(x2)));
+      line.setAttribute("y2", String(sy(y2)));
+      line.setAttribute("stroke", "#0f766e");
+      line.setAttribute("stroke-width", "3");
+      svg.appendChild(line);
+      section.appendChild(svg);
+      section.appendChild(el("p", { class: "note" }, "示意：直线 y = kx + b。当前 k = " + k + "，b = " + b + "。"));
+    } else if (labKind() === "convex-lens") {
+      const f = Number((LESSON.lab && LESSON.lab.focal) || 10);
+      const u = Number(p.u == null ? 30 : p.u);
+      const image = lensImage(u, f);
+      svg.innerHTML = '<line x1="20" y1="160" x2="620" y2="160" stroke="#a8a29e"/><rect x="312" y="40" width="16" height="240" rx="8" fill="#99f6e4" stroke="#0f766e"/>';
+      const objX = 320 - u * 6;
+      const obj = document.createElementNS(svgNS, "line");
+      obj.setAttribute("x1", String(objX));
+      obj.setAttribute("y1", "160");
+      obj.setAttribute("x2", String(objX));
+      obj.setAttribute("y2", "90");
+      obj.setAttribute("stroke", "#9f1239");
+      obj.setAttribute("stroke-width", "4");
+      obj.setAttribute("data-drag-object", "1");
+      svg.appendChild(obj);
+      if (image.v != null) {
+        const imgX = 320 + image.v * 6;
+        const img = document.createElementNS(svgNS, "line");
+        img.setAttribute("x1", String(imgX));
+        img.setAttribute("y1", "160");
+        img.setAttribute("x2", String(imgX));
+        img.setAttribute("y2", String(160 + (image.kind === "real" ? 40 : -40) * Math.min(image.mag, 2)));
+        img.setAttribute("stroke", "#1d4ed8");
+        img.setAttribute("stroke-width", "4");
+        svg.appendChild(img);
+      }
+      section.appendChild(svg);
+      section.appendChild(el("p", { class: "note" }, "示意：焦距取 " + f + " cm（理论模型）。当前物距约 " + u + " cm。" + image.text));
+    }
+    if (state.feedback) section.appendChild(el("p", { class: "feedback", "data-role": "live-feedback" }, state.feedback));
+  }
+
+  function paintPredict(article, item) {
+    const chosen = state.predict[item.id] || "";
+    (item.options || []).forEach(function (option) {
+      article.appendChild(el("button", {
+        type: "button",
+        class: "choice",
+        "data-action": "predict",
+        "data-item-id": item.id,
+        "data-value": option,
+        "aria-pressed": chosen === option ? "true" : "false"
+      }, option));
+    });
+    article.appendChild(el("button", { type: "button", "data-action": "predict-skip", "data-item-id": item.id }, "先跳过，直接动手"));
+    article.appendChild(el("p", { class: "note" }, item.hint || "预测不计分，也不拦截后面的实验。"));
+  }
+
+  function paintSlider(article, item) {
+    const p = currentParams();
+    (item.params || []).forEach(function (param) {
+      const wrap = el("label", { class: "card" });
+      wrap.appendChild(el("span", null, param.label || param.id));
+      const input = el("input", {
+        type: "range",
+        min: String(param.min),
+        max: String(param.max),
+        step: String(param.step || 0.1),
+        "data-action": "slider",
+        "data-item-id": item.id,
+        "data-param": param.id
+      });
+      input.value = String(p[param.id] == null ? param.value : p[param.id]);
+      wrap.appendChild(input);
+      article.appendChild(wrap);
+    });
+  }
+
+  function paintDrag(article, item) {
+    const placed = state.drag[item.id] && state.drag[item.id].placed;
+    article.appendChild(el("div", { class: "card", "data-drag-object": item.id }, placed ? (item.object_label + " · 已放到目标附近") : ("拖动：" + item.object_label)));
+    (item.targets || []).forEach(function (target) {
+      article.appendChild(el("div", { class: "card", "data-drop-target": target.id, "data-item-id": item.id }, "放到这里：" + target.label));
+    });
+    article.appendChild(el("p", { class: "note" }, "没放到位时，物体会回到原处，不会自己飞过去。"));
+  }
+
+  function paintObserve(article, item) {
+    const rec = state.observe[item.id] || {};
+    (item.fields || []).forEach(function (field) {
+      article.appendChild(el("p", null, field.label));
+      const input = el("input", { type: "text", "data-observe-input": "1", "data-item-id": item.id, "data-field": field.id, "aria-label": field.label });
+      input.value = rec[field.id] || "";
+      article.appendChild(input);
+    });
+  }
+
+  function paintStepBar(article, item) {
+    const bar = el("div", { class: "stepbar" });
+    (item.steps || []).forEach(function (step, index) {
+      const chip = el("span", { "data-current": index === state.liveStep ? "true" : "false" }, (index + 1) + ". " + (step.title || step));
+      bar.appendChild(chip);
+    });
+    article.appendChild(bar);
+    const current = (item.steps || [])[state.liveStep] || {};
+    article.appendChild(el("p", null, current.todo || ""));
+    const row = el("div", { class: "row" });
+    row.appendChild(el("button", { type: "button", "data-action": "live-step-next", "data-item-id": item.id }, "这一步做完了"));
+    article.appendChild(row);
+  }
+
+  function paintConclusion() {
+    const section = document.getElementById("conclusion");
+    if (LESSON.profile !== "live-sheet") {
+      section.hidden = true;
+      return;
+    }
+    const observed = LESSON.interactions.some(function (item) {
+      return item.type === "observe-record" && state.observe[item.id] && Object.keys(state.observe[item.id]).length;
+    });
+    if (!observed && !state.checked) {
+      section.hidden = true;
+      return;
+    }
+    section.hidden = false;
+    section.textContent = "";
+    section.appendChild(el("h2", null, "结论要点"));
+    (LESSON.conclusion.points || []).forEach(function (point) {
+      section.appendChild(el("p", { "data-role": "conclusion-point" }, point));
+    });
+    section.appendChild(el("p", { class: "note" }, "数值标注：" + (LESSON.conclusion.value_labels || []).join("、")));
+    section.appendChild(el("p", { class: "note" }, "来源 " + LESSON.conclusion.citation + "。请教师按所用版本核对。"));
+  }
+
+  function resetLesson() {
+    state.step = 0;
+    state.story = 0;
+    state.matchPick = {};
+    state.match = {};
+    state.classify = {};
+    state.order = {};
+    state.cloze = {};
+    state.predict = {};
+    state.slider = Object.assign({}, (LESSON.lab && LESSON.lab.initial) || {});
+    state.drag = {};
+    state.observe = {};
+    state.liveStep = 0;
+    state.labReady = false;
+    state.checked = null;
+    state.feedback = "";
+    LESSON.interactions.forEach(function (item) {
+      if (item.type === "order") state.order[item.id] = item.display_steps.slice();
+    });
+    const score = document.querySelector("[data-role='score']");
+    const next = document.querySelector("[data-role='next-path']");
+    if (score) score.textContent = "先做完下面的互动，再核对。";
+    if (next) next.textContent = "";
+    document.querySelectorAll("[data-cloze-input], [data-observe-input]").forEach(function (input) {
+      input.value = "";
     });
   }
 
@@ -302,6 +551,17 @@ const LESSON = {"title": "小纸船与风：先看再猜", "grade_band": "小学
   function paintTeacher() {
     const panel = document.getElementById("teacher-panel");
     const toggle = document.getElementById("teacher-toggle");
+    if (!state.teacherMode) {
+      toggle.hidden = true;
+      toggle.setAttribute("tabindex", "-1");
+      toggle.setAttribute("aria-expanded", "false");
+      panel.hidden = true;
+      panel.textContent = "";
+      state.teacherOpen = false;
+      return;
+    }
+    toggle.hidden = false;
+    toggle.removeAttribute("tabindex");
     toggle.setAttribute("aria-expanded", state.teacherOpen ? "true" : "false");
     panel.textContent = "";
     if (!state.teacherOpen) {
@@ -350,7 +610,23 @@ const LESSON = {"title": "小纸船与风：先看再猜", "grade_band": "小学
     if (!button) return;
     const action = button.dataset.action;
     const itemId = button.dataset.itemId;
-    if (action === "teacher-toggle") state.teacherOpen = !state.teacherOpen;
+    if (action === "teacher-toggle" && state.teacherMode) state.teacherOpen = !state.teacherOpen;
+    if (action === "reset-lesson") resetLesson();
+    if (action === "predict") {
+      state.predict[itemId] = button.dataset.value;
+      state.labReady = true;
+      state.feedback = "你选了「" + button.dataset.value + "」。预测不计分，也不判对错。接下来动手改条件，看图或示意怎样变。";
+    }
+    if (action === "predict-skip") {
+      state.predict[itemId] = "";
+      state.labReady = true;
+      state.feedback = "已跳过预测。直接改条件，观察后再写记录。";
+    }
+    if (action === "live-step-next") {
+      const item = LESSON.interactions.filter(function (entry) { return entry.id === itemId; })[0];
+      const total = item && item.steps ? item.steps.length : 1;
+      state.liveStep = Math.min(total - 1, state.liveStep + 1);
+    }
     if (action === "story-prev") state.story = Math.max(0, state.story - 1);
     if (action === "story-next") state.story = Math.min(LESSON.story_pages.length - 1, state.story + 1);
     if (action === "step-prev") state.step = Math.max(0, state.step - 1);
@@ -374,13 +650,18 @@ const LESSON = {"title": "小纸船与风：先看再猜", "grade_band": "小学
       syncCloze();
       const outcomes = {};
       let correct = 0;
-      LESSON.interactions.forEach(function (item) {
+      document.querySelectorAll("[data-observe-input]").forEach(function (input) {
+        state.observe[input.dataset.itemId] = Object.assign({}, state.observe[input.dataset.itemId]);
+        state.observe[input.dataset.itemId][input.dataset.field] = input.value;
+      });
+      const scored = LESSON.interactions.filter(function (item) { return item.type !== "predict"; });
+      scored.forEach(function (item) {
         outcomes[item.id] = scoreItem(item);
         if (outcomes[item.id]) correct += 1;
       });
       state.checked = outcomes;
       const path = recommend(outcomes);
-      document.querySelector("[data-role='score']").textContent = "做对 " + correct + " / " + LESSON.interactions.length + "。";
+      document.querySelector("[data-role='score']").textContent = "做对 " + correct + " / " + scored.length + "。预测不计分。";
       const next = document.querySelector("[data-role='next-path']");
       next.textContent = path.message;
       next.dataset.transferReady = path.transfer_ready ? "true" : "false";
@@ -392,13 +673,18 @@ const LESSON = {"title": "小纸船与风：先看再猜", "grade_band": "小学
   function paint() {
     paintStory();
     paintSteps();
+    paintLiveLab();
     paintStage();
+    paintConclusion();
     paintTeacher();
   }
 
   LESSON.interactions.forEach(function (item) {
     if (item.type === "order") state.order[item.id] = item.display_steps.slice();
   });
+  state.slider = Object.assign({}, (LESSON.lab && LESSON.lab.initial) || {});
+  state.teacherMode = teacherRequested();
+  if (state.teacherMode) state.teacherOpen = true;
   function applyDrop(payload, origin) {
     if (!origin || !payload) return false;
     if (payload.kind === "classify") {
@@ -406,6 +692,17 @@ const LESSON = {"title": "小纸船与风：先看再猜", "grade_band": "小学
       if (!zone || zone.dataset.itemId !== payload.itemId) return false;
       state.classify[payload.itemId] = Object.assign({}, state.classify[payload.itemId]);
       state.classify[payload.itemId][payload.index] = zone.dataset.dropBin;
+      return true;
+    }
+    if (payload.kind === "target") {
+      const zone = origin.closest("[data-drop-target]");
+      if (!zone || zone.dataset.itemId !== payload.itemId) {
+        state.feedback = "还没放到目标位，物体回到原处。再对准目标后松手。";
+        return false;
+      }
+      state.drag[payload.itemId] = { placed: true, target: zone.dataset.dropTarget };
+      state.labReady = true;
+      state.feedback = "现象：物体已经放到目标附近。含义：位置变了，后面的观察要按这次实际位置来写。下一步：把看到的结果记下来。";
       return true;
     }
     const handle = origin.closest("[data-order-index]");
@@ -423,12 +720,13 @@ const LESSON = {"title": "小纸船与风：先看再猜", "grade_band": "小学
   function onPointerDown(event) {
     const origin = fromPoint(event.target);
     if (!origin || origin.closest("button, input, a")) return;
-    const card = origin.closest("[data-classify-card], [data-order-index]");
+    const card = origin.closest("[data-classify-card], [data-order-index], [data-drag-object]");
     if (!card) return;
     event.preventDefault();
+    const dragKind = card.hasAttribute("data-classify-card") ? "classify" : (card.hasAttribute("data-order-index") ? "order" : "target");
     state.pointer = {
-      kind: card.hasAttribute("data-classify-card") ? "classify" : "order",
-      itemId: card.dataset.itemId,
+      kind: dragKind,
+      itemId: card.dataset.itemId || card.getAttribute("data-drag-object"),
       index: card.dataset.classifyCard || card.dataset.orderIndex
     };
     if (card.setPointerCapture) card.setPointerCapture(event.pointerId);
@@ -440,11 +738,45 @@ const LESSON = {"title": "小纸船与风：先看再猜", "grade_band": "小学
     state.pointer = null;
     const hit = document.elementFromPoint(event.clientX, event.clientY);
     if (applyDrop(payload, fromPoint(hit))) paint();
+    else if (payload.kind === "target") paint();
+  }
+
+  function onInput(event) {
+    const input = event.target;
+    if (!input) return;
+    if (input.dataset && input.dataset.action === "slider") {
+      state.slider[input.dataset.param] = Number(input.value);
+      state.labReady = true;
+      if (labKind() === "linear-function") {
+        state.feedback = "现象：直线的倾斜或高低变了。含义：k 管倾斜方向和陡缓，b 管与纵轴的交点。下一步：把看到的 k、b 和交点记下来。";
+      } else if (labKind() === "convex-lens") {
+        const f = Number((LESSON.lab && LESSON.lab.focal) || 10);
+        const image = lensImage(Number(state.slider.u), f);
+        state.feedback = "现象：" + image.text + " 含义：物距相对焦距的位置决定像的性质。下一步：把物距和像的性质写入观察表。";
+      }
+      paintLiveLab();
+    }
+    if (input.dataset && input.dataset.observeInput) {
+      state.observe[input.dataset.itemId] = Object.assign({}, state.observe[input.dataset.itemId]);
+      state.observe[input.dataset.itemId][input.dataset.field] = input.value;
+    }
+  }
+
+  function onKey(event) {
+    const key = String(event.key || "");
+    const chord = event.shiftKey && (key === "T" || key === "t") && (event.ctrlKey || event.metaKey || event.altKey);
+    if (!chord) return;
+    event.preventDefault();
+    state.teacherMode = !state.teacherMode;
+    state.teacherOpen = state.teacherMode;
+    paint();
   }
 
   document.body.addEventListener("click", onClick);
   document.body.addEventListener("pointerdown", onPointerDown);
   document.body.addEventListener("pointerup", onPointerUp);
+  document.body.addEventListener("input", onInput);
+  document.addEventListener("keydown", onKey);
   paint();
 })();
 </script>

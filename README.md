@@ -11,7 +11,7 @@
 ```
 
 > **公私边界铁律（必读）**
-> 本开源仓库（`edu-harness`）**仅包含**通用教育控制面协议、状态机引擎、6 大领域插件包、11 项可移植 `SKILL.md`、中文主体 Web 工作台与课堂双屏模式、三端适配器、评测/审计工具及人工合成脱敏样例。
+> 本开源仓库（`edu-harness`）**仅包含**通用教育控制面协议、状态机引擎、6 大领域插件包、14 项可移植 `SKILL.md`、中文主体 Web 工作台与课堂双屏模式、三端适配器、评测/审计工具及人工合成脱敏样例。
 > **任何机构的私有课件知识库、第三方培训素材、真实学员问答与录像均严禁进入本开源仓库**——内部培训机构仅将私有课程包发给内部学员，并通过包外隔离路径本地导入。用单文件渲染器生成的本校课件、逐字稿和学员作答同样留在包外，不得提交回本仓库。
 
 ---
@@ -76,8 +76,15 @@ python3 -m education_harness.cli eval-report
 python3 -m education_harness.cli audit-dialogue /path/to/raw_dialogue.md --min-turns 6
 python3 -m education_harness.cli audit-public
 
-# 4. 把合成样例渲染成单文件互动课件（连线 / 分类 / 排序 / 填空 + 教师逐字稿，双击即可打开）
+# 4. 把合成样例渲染成单文件互动课件（连线 / 分类 / 排序 / 填空，双击即可打开）
+# 默认学生投屏不显示教师按钮；教师模式用同一文件加 ?teacher=1
 python3 -m education_harness.cli render-interactive examples/interactive_paper_boat.json -o /tmp/paper-boat.html
+
+# 5. v0.6：班级成绩工作台、活页质检、寒假古诗文交付包（输出都放在包外路径）
+python3 -m education_harness.cli render-class-workbench examples/workbench_grade8_final.json -o /tmp/workbench.html
+python3 -m education_harness.cli render-interactive examples/live_linear_function.json -o /tmp/live-math.html
+python3 -m education_harness.cli qa-courseware /tmp/live-math.html --spec examples/live_linear_function.json --skip-browser
+python3 -m education_harness.cli build-delivery-pack examples/delivery_poem_winter.json -o /tmp/delivery-pack/ --tts manifest
 ```
 
 ### 内部私有课程本地导入（仅管理员在包外路径操作，严禁入库公开）
@@ -99,7 +106,7 @@ PYTHONPATH=src python3 -m education_harness \
 
 ## 版本纪要
 
-包版本 **0.5.0**（`src/education_harness/__init__.py` 与 `pyproject.toml`）。控制面协议仍是 **1.0.0**，掌握度状态机、考核锁和人工签审没有改语义。v0.2–v0.4 的能力此前写在提交说明里，包版本字符串当时仍是 0.1.0；v0.5 起与里程碑对齐。
+包版本 **0.6.0**（`src/education_harness/__init__.py` 与 `pyproject.toml`）。控制面协议仍是 **1.0.0**，掌握度状态机、考核锁和人工签审没有改语义。v0.2–v0.4 的能力此前写在提交说明里，包版本字符串当时仍是 0.1.0；v0.5 起与里程碑对齐。
 
 | 里程碑 | 补了什么 |
 |---|---|
@@ -107,6 +114,7 @@ PYTHONPATH=src python3 -m education_harness \
 | v0.3 | OmniEdu 多模态桥接、GenMentor 式先修技能图路由、`eval-report` |
 | v0.4 | 6 轮 AI 提问标准、提示公式、`audit-dialogue` |
 | v0.5 | 单文件 HTML 互动课件（连线、拖拽分类、排序、填空）、同步教案/逐字稿、分步讲解、错因下一练、原创绘本式语言启蒙页。样例：[examples/interactive_paper_boat.html](examples/interactive_paper_boat.html) |
+| v0.6 | 学生投屏默认隐藏教师入口；离线班级成绩工作台；活页预测—实验—结论与 `qa-courseware` 双轨质检；寒假古诗文多模态交付包。样例见 `examples/workbench_grade8_final.json`、`examples/live_linear_function.json`、`examples/delivery_poem_winter.json` |
 
 ## 开源许可与贡献
 

@@ -1,0 +1,200 @@
+{
+  "lesson_id": "LIVE-LINEAR-K-B",
+  "title": "一次函数的图象与 k、b",
+  "grade_band": "初中",
+  "subject": "数学",
+  "locale": "zh-CN",
+  "target_locale": "zh-CN",
+  "target_duration_minutes": 20,
+  "packs": [
+    "k12-subjects",
+    "courseware-authoring"
+  ],
+  "profile": "live-sheet",
+  "citation": {
+    "source_file": "examples/live_linear_function.json",
+    "version": "sample-0.6.0",
+    "page_no": 12
+  },
+  "objectives": [
+    "能先预测再动手核对。",
+    "能按本轮实际操作写下观察。"
+  ],
+  "visual_steps": [
+    "先预测，可跳过",
+    "只改一个条件",
+    "记下看见的变化",
+    "对照结论要点"
+  ],
+  "activities": [
+    {
+      "title": "1. 预测",
+      "minutes": 4,
+      "observable_evidence": "学生选出或跳过预测"
+    },
+    {
+      "title": "2. 动手",
+      "minutes": 8,
+      "observable_evidence": "学生改变一个条件并看到反馈"
+    },
+    {
+      "title": "3. 记录",
+      "minutes": 5,
+      "observable_evidence": "学生按实际结果填写观察表"
+    },
+    {
+      "title": "4. 结论与迁移",
+      "minutes": 3,
+      "observable_evidence": "学生用自己的话复述要点"
+    }
+  ],
+  "beats": [
+    {
+      "page_no": 1,
+      "screen_text": "先猜，也可以跳过。",
+      "speaker_notes": "预测不计分。",
+      "script": "你可以先猜，也可以直接动手。猜错了也不要紧。"
+    },
+    {
+      "page_no": 2,
+      "screen_text": "只改一个条件。",
+      "speaker_notes": "每次操作后读反馈句。",
+      "script": "请只改一个条件，看图或示意怎样变。"
+    },
+    {
+      "page_no": 3,
+      "screen_text": "写下你看见的。",
+      "speaker_notes": "记录按本轮实际状态。",
+      "script": "请按你刚才实际做到的位置来写，不要抄结论。"
+    }
+  ],
+  "worksheet_tasks": [
+    "写下你改了哪个条件",
+    "写下你看见的变化"
+  ],
+  "operations": {
+    "safety_checklist": [
+      "本页只在屏幕上操作，不需要实验器材"
+    ],
+    "offline_fallback": [
+      "单文件 HTML，断网可打开",
+      "不需要账号或外网字体"
+    ]
+  },
+  "transfer_prompt": "换一组新的条件，先预测再动手核对。",
+  "lab": {
+    "kind": "linear-function",
+    "initial": {
+      "k": 1,
+      "b": 0
+    }
+  },
+  "conclusion": {
+    "points": [
+      "k 决定直线的倾斜方向和陡缓：k>0 时从左到右上升，k<0 时下降。",
+      "b 决定直线与纵轴的交点，交点坐标是 (0, b)。",
+      "图象是课堂示意，读数按屏幕上的当前参数。"
+    ],
+    "value_labels": [
+      "示意",
+      "理论"
+    ],
+    "citation": {
+      "source_file": "examples/live_linear_function.json",
+      "version": "sample-0.6.0",
+      "page_no": 12
+    }
+  },
+  "interactions": [
+    {
+      "id": "p1",
+      "type": "predict",
+      "skill_tag": "predict_then_check",
+      "prompt": "如果只把 k 改成负数，直线会怎样？",
+      "options": [
+        "从左到右上升",
+        "从左到右下降",
+        "变成竖直线"
+      ],
+      "hint": "可以先猜，也可以跳过。这里不计分。",
+      "scored": false,
+      "remediation": "预测不计分。"
+    },
+    {
+      "id": "s1",
+      "type": "param-slider",
+      "skill_tag": "vary_one_condition",
+      "prompt": "拖动 k 和 b，看直线怎样变。",
+      "remediation": "先只动一个滑杆，看清楚再动另一个。",
+      "params": [
+        {
+          "id": "k",
+          "label": "斜率 k",
+          "min": -3,
+          "max": 3,
+          "step": 0.1,
+          "value": 1
+        },
+        {
+          "id": "b",
+          "label": "截距 b",
+          "min": -4,
+          "max": 4,
+          "step": 0.1,
+          "value": 0
+        }
+      ],
+      "model": "linear-function"
+    },
+    {
+      "id": "o1",
+      "type": "observe-record",
+      "skill_tag": "record_evidence",
+      "prompt": "按你刚才看到的填写。",
+      "remediation": "请填写你实际调到的 k、b，以及直线和纵轴交在哪里。",
+      "fields": [
+        {
+          "id": "k",
+          "label": "我调到的 k"
+        },
+        {
+          "id": "b",
+          "label": "我调到的 b"
+        },
+        {
+          "id": "cross",
+          "label": "直线与纵轴交点"
+        }
+      ]
+    },
+    {
+      "id": "st1",
+      "type": "step-bar",
+      "skill_tag": "procedure_order",
+      "prompt": "按步骤做完再看结论。",
+      "remediation": "先动手，再记录。",
+      "steps": [
+        {
+          "id": "a",
+          "title": "预测",
+          "todo": "先猜或跳过"
+        },
+        {
+          "id": "b",
+          "title": "改 k",
+          "todo": "只改 k，看倾斜"
+        },
+        {
+          "id": "c",
+          "title": "改 b",
+          "todo": "只改 b，看交点"
+        },
+        {
+          "id": "d",
+          "title": "记录",
+          "todo": "写下实际看到的"
+        }
+      ]
+    }
+  ]
+}
